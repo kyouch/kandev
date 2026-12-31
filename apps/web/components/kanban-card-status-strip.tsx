@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
-import { IconAlertCircle, IconLock, IconSubtask } from "@tabler/icons-react";
+import { IconAlertCircle, IconArrowBackUp, IconLock, IconSubtask } from "@tabler/icons-react";
 import { Badge } from "@kandev/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kandev/ui/tooltip";
 import { AssigneeBadge } from "@/components/kanban-card-assignee-badge";
@@ -134,6 +134,23 @@ function BlockedBadge({ task }: { task: Task }) {
   );
 }
 
+/** Written out rather than shown as an icon, so it reads the same on a touch device. */
+function ReworkHoldBadge({ task }: { task: Task }) {
+  const { t } = useTranslation();
+  const hold = task.statusSummary?.rework_hold;
+  if (!hold) return null;
+  return (
+    <Badge
+      variant="outline"
+      className="h-auto min-h-5 gap-1.5 whitespace-normal text-balance border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-xs font-medium leading-tight text-amber-700 dark:text-amber-400"
+      data-testid="kanban-card-rework-hold-badge"
+    >
+      <IconArrowBackUp className="h-3 w-3" aria-hidden="true" />
+      {t("kanban:reworkHold", { count: hold.rounds })}
+    </Badge>
+  );
+}
+
 function hasCardBadges(
   task: Task,
   hideSessionCount: boolean | undefined,
@@ -144,6 +161,7 @@ function hasCardBadges(
     task.reviewStatus === "changes_requested" ||
     task.reviewStatus === "pending" ||
     task.queuedForStepId ||
+    task.statusSummary?.rework_hold ||
     (showHumanAssignee && task.assigneeUserId) ||
     task.blocked,
   );
@@ -172,6 +190,7 @@ export function KanbanCardBadges({
   return (
     <div className={cn("flex flex-wrap items-center justify-end gap-2 mt-1 min-w-0", className)}>
       {task.blocked && <BlockedBadge task={task} />}
+      <ReworkHoldBadge task={task} />
       {showHumanAssignee && task.assigneeUserId && <AssigneeBadge userId={task.assigneeUserId} />}
       {task.queuedForStepId && (
         <Badge

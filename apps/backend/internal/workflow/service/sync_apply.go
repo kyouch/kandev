@@ -397,6 +397,7 @@ func stepMatchesDefinition(existing, desired *models.WorkflowStep) bool {
 		existing.DisableUnclassifiedFallback == desired.DisableUnclassifiedFallback &&
 		models.EqualWorkflowSessionTarget(existing.SessionTarget, desired.SessionTarget) &&
 		existing.WIPLimit == desired.WIPLimit &&
+		existing.ReworkLimit == desired.ReworkLimit &&
 		existing.PullFromStepID == desired.PullFromStepID &&
 		existing.StageType == desired.StageType &&
 		existing.AutoAdvanceRequiresSignal == desired.AutoAdvanceRequiresSignal &&

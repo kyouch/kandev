@@ -4245,5 +4245,13 @@
   "panelEnvironmentSetup": "Ēńvĩŕōńḿēńţ śēţũƥ",
   "environmentSetupOpenProfile": "Ōƥēń ƥŕōƒĩĺē śēţţĩńĝś",
   "fileBrowserWorkspaceEnded": "Ţĥĩś ŵōŕķśƥàćē ĥàś ēńďēď; ƒĩĺēś àŕē ũńàvàĩĺàƀĺē.",
-  "backgroundResources": "Ŕēśōũŕćēś"
+  "backgroundResources": "Ŕēśōũŕćēś",
+  "reworkHoldTitle": "Ŵàĩţĩńĝ ƒōŕ ŷōũ.",
+  "reworkHoldReason_one": "Śēńţ ƀàćķ ţō {{step}} {{count}} ţĩḿē. Ţĥē ĺĩḿĩţ ĩś ŕēàćĥēď.",
+  "reworkHoldReason_other": "Śēńţ ƀàćķ ţō {{step}} {{count}} ţĩḿēś. Ţĥē ĺĩḿĩţ ĩś ŕēàćĥēď.",
+  "reworkHoldReasonStepRemoved_one": "Śēńţ ƀàćķ {{count}} ţĩḿē. Ţĥē ĺĩḿĩţ ĩś ŕēàćĥēď.",
+  "reworkHoldReasonStepRemoved_other": "Śēńţ ƀàćķ {{count}} ţĩḿēś. Ţĥē ĺĩḿĩţ ĩś ŕēàćĥēď.",
+  "reworkHoldFindings": "Ĺàśţ ƒĩńďĩńĝś",
+  "reworkHoldSendBack": "Śēńď ƀàćķ ţō {{step}}",
+  "reworkHoldSendBackFailed": "Ćōũĺď ńōţ śēńď ţĥē ţàśķ ƀàćķ. Ţŕŷ àĝàĩń."
 }

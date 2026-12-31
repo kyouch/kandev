@@ -1731,6 +1731,7 @@ export class ApiClient {
       };
       auto_advance_requires_signal?: boolean;
       wip_limit?: number;
+      rework_limit?: number;
       pull_from_step_id?: string | null;
       cancel_triggers_turn_complete?: boolean;
       complete_task_on_enter?: boolean;

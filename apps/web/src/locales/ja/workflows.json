@@ -557,5 +557,9 @@
   "stepOptionAutoArchive": "自動でアーカイブ",
   "stepOptionAutoArchiveDescription": "このステップに残っているタスクをアーカイブします。",
   "stepOptionArchiveHours": "アーカイブまでの時間数",
-  "stepOptionHoldDescription": "このステップを保留ステップとして分類します。タスクの開始、停止、移動は行いません。"
+  "stepOptionHoldDescription": "このステップを保留ステップとして分類します。タスクの開始、停止、移動は行いません。",
+  "stepOptionReworkLimit": "差し戻しの上限",
+  "stepOptionReworkLimitDescription": "あなたの操作なしでこの回数戻ると、タスクはあなたの対応を待ちます。",
+  "stepCardReworkLimit_one": "差し戻し {{count}} 回で対応待ち",
+  "stepCardReworkLimit_other": "差し戻し {{count}} 回で対応待ち"
 }

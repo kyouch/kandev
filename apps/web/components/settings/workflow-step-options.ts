@@ -15,6 +15,7 @@ export type StepOptionId =
   | "continue-after-cancel"
   | "block-manual-moves"
   | "complete-task"
+  | "rework-limit"
   | "task-limit"
   | "pull-from"
   | "hide-command-panel"
@@ -51,6 +52,7 @@ export const STEP_OPTION_GROUPS: { id: StepOptionGroup; labelKey: string }[] = [
 ];
 
 const DEFAULT_ARCHIVE_HOURS = 24;
+const DEFAULT_REWORK_LIMIT = 3;
 
 export function isFinalStep(step: WorkflowStep, steps: WorkflowStep[]): boolean {
   return steps[steps.length - 1]?.id === step.id;
@@ -146,6 +148,16 @@ const MOVING_OPTIONS: StepOption[] = [
     isAvailable: ({ step, steps }) => isFinalStep(step, steps),
     add: () => ({ complete_task_on_enter: true }),
     remove: () => ({ complete_task_on_enter: false }),
+  },
+  {
+    id: "rework-limit",
+    group: "moving",
+    titleKey: "workflows:stepOptionReworkLimit",
+    descriptionKey: "workflows:stepOptionReworkLimitDescription",
+    value: (step) => step.rework_limit ?? 0,
+    isSet: ({ step }) => (step.rework_limit ?? 0) > 0,
+    add: () => ({ rework_limit: DEFAULT_REWORK_LIMIT }),
+    remove: () => ({ rework_limit: 0 }),
   },
 ];
 

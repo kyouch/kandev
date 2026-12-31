@@ -557,5 +557,9 @@
   "stepOptionAutoArchive": "Àŕćĥĩvē àũţōḿàţĩćàĺĺŷ",
   "stepOptionAutoArchiveDescription": "Àŕćĥĩvēś ţàśķś ţĥàţ śţàŷ ĩń ţĥĩś śţēƥ.",
   "stepOptionArchiveHours": "Ĥōũŕś ƀēƒōŕē àŕćĥĩvĩńĝ",
-  "stepOptionHoldDescription": "Ĺàƀēĺś ţĥĩś śţēƥ àś à ĥōĺď śţēƥ. Ĩţ ďōēś ńōţ śţàŕţ, śţōƥ ōŕ ḿōvē ţàśķś."
+  "stepOptionHoldDescription": "Ĺàƀēĺś ţĥĩś śţēƥ àś à ĥōĺď śţēƥ. Ĩţ ďōēś ńōţ śţàŕţ, śţōƥ ōŕ ḿōvē ţàśķś.",
+  "stepOptionReworkLimit": "Ĺĩḿĩţ ŕēţũŕńś",
+  "stepOptionReworkLimitDescription": "Àƒţēŕ ţĥĩś ḿàńŷ ŕēţũŕńś ŵĩţĥōũţ ŷōũ, ţĥē ţàśķ ŵàĩţś ƒōŕ ŷōũ.",
+  "stepCardReworkLimit_one": "ŵàĩţś ƒōŕ ŷōũ àƒţēŕ {{count}} ŕēţũŕń",
+  "stepCardReworkLimit_other": "ŵàĩţś ƒōŕ ŷōũ àƒţēŕ {{count}} ŕēţũŕńś"
 }

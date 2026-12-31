@@ -219,7 +219,7 @@ func (s *Service) processSendNowTurnStart(ctx context.Context, claim *messageque
 		turnStartAlreadyProcessed(claim.Dispatch.Metadata) {
 		return
 	}
-	s.processOnTurnStartViaEngine(ctx, claim.Dispatch.TaskID, session)
+	s.processOnTurnStartViaEngine(withQueuedMessageAuthor(ctx, &claim.Dispatch), claim.Dispatch.TaskID, session)
 }
 
 func (s *Service) restoreSendNowClaimWithRetry(

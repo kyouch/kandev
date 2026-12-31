@@ -129,6 +129,7 @@ type ProjectorConfig struct {
 	LoadLaunchQueue         LaunchQueueLoader
 	LoadCompletionGate      CompletionGateLoader
 	LoadWorkflowCompletion  WorkflowCompletionLoader
+	LoadReworkHold          ReworkHoldLoader
 	// LoadSessionUnreadState reads unread ranks for sessions when an event
 	// needs them. Nil keeps the stored unread aggregate as the projection.
 	LoadSessionUnreadState SessionUnreadStateLoader
@@ -178,6 +179,7 @@ type Projector struct {
 	loadLaunchQueue         LaunchQueueLoader
 	loadCompletionGate      CompletionGateLoader
 	loadWorkflowCompletion  WorkflowCompletionLoader
+	loadReworkHold          ReworkHoldLoader
 	loadSessionUnreadState  SessionUnreadStateLoader
 	loadQuotaWait           QuotaWaitLoader
 	countQueuedPrompts      func(context.Context, string) (int, error)
@@ -237,6 +239,8 @@ type projectionState struct {
 	completionGate             *CompletionGateSummary
 	completionGateObserved     bool
 	workflowCompletion         *WorkflowCompletionSummary
+	reworkHold                 *ReworkHoldSummary
+	reworkHoldObserved         bool
 	workflowCompletionObserved bool
 	// unreadObserved means every session's unread ranks come from an
 	// authoritative read; otherwise unreadBaseline is the projected list.
@@ -321,6 +325,7 @@ func NewProjector(cfg ProjectorConfig) *Projector {
 		loadLaunchQueue:         cfg.LoadLaunchQueue,
 		loadCompletionGate:      cfg.LoadCompletionGate,
 		loadWorkflowCompletion:  cfg.LoadWorkflowCompletion,
+		loadReworkHold:          cfg.LoadReworkHold,
 		loadSessionUnreadState:  cfg.LoadSessionUnreadState,
 		loadQuotaWait:           cfg.LoadQuotaWait,
 		countQueuedPrompts:      cfg.CountQueuedPrompts,
@@ -586,6 +591,10 @@ func (p *Projector) handleEvent(ctx context.Context, event *bus.Event) error {
 		state.workflowCompletion = cloneWorkflowCompletion(nextCompletion)
 		state.workflowCompletionObserved = true
 	}
+	reworkHoldChanged, err := p.refreshReworkHoldLocked(ctx, taskID, state, event.Type)
+	if err != nil {
+		return err
+	}
 	quotaWaitChanged := false
 	if p.loadQuotaWait != nil &&
 		(!state.quotaWaitObserved || isQuotaWaitRefreshEvent(event.Type)) {
@@ -614,7 +623,7 @@ func (p *Projector) handleEvent(ctx context.Context, event *bus.Event) error {
 				return refreshErr
 			}
 		}
-		return p.applyQueueStatusEvent(ctx, state, taskID, pendingChanged || activityChanged || taskErrorChanged || turnErrorChanged || launchQueueChanged || completionGateChanged || workflowCompletionChanged || quotaWaitChanged, event.Type, data)
+		return p.applyQueueStatusEvent(ctx, state, taskID, pendingChanged || activityChanged || taskErrorChanged || turnErrorChanged || launchQueueChanged || completionGateChanged || workflowCompletionChanged || reworkHoldChanged || quotaWaitChanged, event.Type, data)
 	}
 	p.refreshUnreadBeforeEventLocked(ctx, taskID, state, event.Type, data)
 	refreshPending := p.loadPendingActions != nil &&
@@ -624,14 +633,14 @@ func (p *Projector) handleEvent(ctx context.Context, event *bus.Event) error {
 		if refreshErr != nil {
 			return refreshErr
 		}
-		changed := p.applySourceEventLocked(state, event.Type, data) || pendingChanged || taskErrorChanged || turnErrorChanged || pullRequestChanged || launchQueueChanged || completionGateChanged || workflowCompletionChanged || quotaWaitChanged || unreadDiffersFromCurrent(state)
+		changed := p.applySourceEventLocked(state, event.Type, data) || pendingChanged || taskErrorChanged || turnErrorChanged || pullRequestChanged || launchQueueChanged || completionGateChanged || workflowCompletionChanged || reworkHoldChanged || quotaWaitChanged || unreadDiffersFromCurrent(state)
 		if changed && p.holdUnreadRiseLocked(taskID, state) {
 			return nil
 		}
 		return p.persistPendingRefreshLocked(ctx, taskID, state, changed, event.Type, data)
 	}
 
-	changed := p.applySourceEventLocked(state, event.Type, data) || taskErrorChanged || turnErrorChanged || pullRequestChanged || launchQueueChanged || completionGateChanged || workflowCompletionChanged || quotaWaitChanged || unreadDiffersFromCurrent(state)
+	changed := p.applySourceEventLocked(state, event.Type, data) || taskErrorChanged || turnErrorChanged || pullRequestChanged || launchQueueChanged || completionGateChanged || workflowCompletionChanged || reworkHoldChanged || quotaWaitChanged || unreadDiffersFromCurrent(state)
 	if !changed || p.holdUnreadRiseLocked(taskID, state) {
 		return nil
 	}

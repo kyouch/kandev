@@ -77,6 +77,7 @@ func payload(step *models.WorkflowStep) map[string]interface{} {
 		"is_start_step":                 step.IsStartStep,
 		"auto_archive_after_hours":      step.AutoArchiveAfterHours,
 		"wip_limit":                     step.WIPLimit,
+		"rework_limit":                  step.ReworkLimit,
 		"pull_from_step_id":             step.PullFromStepID,
 		"agent_profile_id":              step.AgentProfileID,
 		"session_target":                models.CloneWorkflowSessionTarget(step.SessionTarget),

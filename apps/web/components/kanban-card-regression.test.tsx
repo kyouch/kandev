@@ -158,6 +158,29 @@ describe("KanbanCard regression — AC-UI-PIPELINE-ROW-002.6 fixture matrix", ()
     expect(await openMenuAndSnapshot()).toEqual(expectedMenuEntries());
   });
 
+  // @covers AC-TASKS-REWORK-LIMIT-002.1
+  it("held after its rework limit: says that it waits and how often it came back", async () => {
+    const task = baseTask({
+      statusSummary: {
+        revision: 1,
+        updated_at: "2026-01-02T03:04:05Z",
+        rework_hold: {
+          target_step_id: "build",
+          target_step: "Build",
+          rounds: 3,
+          held_at: "2026-01-02T03:04:05Z",
+        },
+      },
+    });
+
+    renderCard(task);
+
+    expect(screen.getByTestId("kanban-card-rework-hold-badge").textContent).toBe(
+      "Waiting for you: sent back 3 times",
+    );
+    expect(await openMenuAndSnapshot()).toEqual(expectedMenuEntries());
+  });
+
   it("queued for a step: shows the queued-for-step badge with the step title and the base menu", async () => {
     const task = baseTask({ queuedForStepId: "step-3", queuedForStepTitle: "Done" });
 

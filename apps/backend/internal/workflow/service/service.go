@@ -446,6 +446,7 @@ func (s *Service) CreateStepsFromTemplate(ctx context.Context, workflowID, templ
 			CompleteTaskOnEnter:         stepDef.CompleteTaskOnEnter,
 			CompletionConditions:        models.CloneCompletionConditions(stepDef.CompletionConditions),
 			WIPLimit:                    stepDef.WIPLimit,
+			ReworkLimit:                 stepDef.ReworkLimit,
 			PullFromStepID:              models.RemapStepID(stepDef.PullFromStepID, idMap),
 			StageType:                   stepDef.StageType,
 		}
@@ -1144,6 +1145,7 @@ func (s *Service) stepFromPortableWithMatcherOptions(
 		CompletionConditions:        models.CloneCompletionConditions(sp.CompletionConditions),
 		CompletionConditionsSet:     sp.CompletionConditionsIsExplicit(),
 		WIPLimit:                    sp.WIPLimit,
+		ReworkLimit:                 sp.ReworkLimit,
 		PullFromStepID:              sp.PullFromStepID(posToID),
 		StageType:                   sp.StageType,
 	}

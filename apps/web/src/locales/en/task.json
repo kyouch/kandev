@@ -4245,5 +4245,13 @@
   "panelEnvironmentSetup": "Environment setup",
   "environmentSetupOpenProfile": "Open profile settings",
   "fileBrowserWorkspaceEnded": "This workspace has ended; files are unavailable.",
-  "backgroundResources": "Resources"
+  "backgroundResources": "Resources",
+  "reworkHoldTitle": "Waiting for you.",
+  "reworkHoldReason_one": "Sent back to {{step}} {{count}} time. The limit is reached.",
+  "reworkHoldReason_other": "Sent back to {{step}} {{count}} times. The limit is reached.",
+  "reworkHoldReasonStepRemoved_one": "Sent back {{count}} time. The limit is reached.",
+  "reworkHoldReasonStepRemoved_other": "Sent back {{count}} times. The limit is reached.",
+  "reworkHoldFindings": "Last findings",
+  "reworkHoldSendBack": "Send back to {{step}}",
+  "reworkHoldSendBackFailed": "Could not send the task back. Try again."
 }

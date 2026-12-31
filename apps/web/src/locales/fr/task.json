@@ -4392,5 +4392,15 @@
   "panelEnvironmentSetup": "Configuration de l'environnement",
   "environmentSetupOpenProfile": "Ouvrir les paramètres du profil",
   "fileBrowserWorkspaceEnded": "Cet espace de travail est terminé ; les fichiers ne sont pas disponibles.",
-  "backgroundResources": "Ressources"
+  "backgroundResources": "Ressources",
+  "reworkHoldTitle": "En attente de vous.",
+  "reworkHoldReason_one": "Renvoyée à {{step}} {{count}} fois. La limite est atteinte.",
+  "reworkHoldReason_other": "Renvoyée à {{step}} {{count}} fois. La limite est atteinte.",
+  "reworkHoldReason_many": "Renvoyée à {{step}} {{count}} fois. La limite est atteinte.",
+  "reworkHoldReasonStepRemoved_one": "Renvoyée {{count}} fois. La limite est atteinte.",
+  "reworkHoldReasonStepRemoved_other": "Renvoyée {{count}} fois. La limite est atteinte.",
+  "reworkHoldReasonStepRemoved_many": "Renvoyée {{count}} fois. La limite est atteinte.",
+  "reworkHoldFindings": "Derniers constats",
+  "reworkHoldSendBack": "Renvoyer à {{step}}",
+  "reworkHoldSendBackFailed": "Impossible de renvoyer la tâche. Réessayez."
 }

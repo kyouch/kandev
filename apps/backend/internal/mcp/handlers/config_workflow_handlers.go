@@ -171,6 +171,7 @@ func (h *Handlers) handleCreateWorkflowStep(ctx context.Context, msg *ws.Message
 		CancelTriggersTurnComplete *bool                           `json:"cancel_triggers_turn_complete"`
 		CompleteTaskOnEnter        json.RawMessage                 `json:"complete_task_on_enter"`
 		WIPLimit                   *int                            `json:"wip_limit"`
+		ReworkLimit                *int                            `json:"rework_limit"`
 		PullFromStepID             *string                         `json:"pull_from_step_id"`
 		SessionTarget              workflowctrl.SessionTargetPatch `json:"session_target"`
 		Events                     *wfmodels.StepEvents            `json:"events"`
@@ -204,6 +205,7 @@ func (h *Handlers) handleCreateWorkflowStep(ctx context.Context, msg *ws.Message
 		CancelTriggersTurnComplete: req.CancelTriggersTurnComplete,
 		CompleteTaskOnEnter:        completeTaskOnEnter,
 		WIPLimit:                   req.WIPLimit,
+		ReworkLimit:                req.ReworkLimit,
 		PullFromStepID:             req.PullFromStepID,
 		SessionTarget:              req.SessionTarget,
 		Events:                     req.Events,
@@ -269,6 +271,7 @@ func (h *Handlers) handleUpdateWorkflowStep(ctx context.Context, msg *ws.Message
 		CancelTriggersTurnComplete *bool                           `json:"cancel_triggers_turn_complete"`
 		CompleteTaskOnEnter        json.RawMessage                 `json:"complete_task_on_enter"`
 		WIPLimit                   *int                            `json:"wip_limit"`
+		ReworkLimit                *int                            `json:"rework_limit"`
 		PullFromStepID             *string                         `json:"pull_from_step_id"`
 		SessionTarget              workflowctrl.SessionTargetPatch `json:"session_target"`
 		Events                     *wfmodels.StepEvents            `json:"events"`
@@ -300,6 +303,7 @@ func (h *Handlers) handleUpdateWorkflowStep(ctx context.Context, msg *ws.Message
 		CancelTriggersTurnComplete: req.CancelTriggersTurnComplete,
 		CompleteTaskOnEnter:        completeTaskOnEnter,
 		WIPLimit:                   req.WIPLimit,
+		ReworkLimit:                req.ReworkLimit,
 		PullFromStepID:             req.PullFromStepID,
 		SessionTarget:              req.SessionTarget,
 		Events:                     req.Events,

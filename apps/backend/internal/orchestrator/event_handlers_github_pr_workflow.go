@@ -92,6 +92,10 @@ func (s *Service) processTaskPRWorkflowEvent(ctx context.Context, pr taskChange)
 	transitioned := false
 	if result.Transitioned {
 		transitioned, err = s.applyTaskPRWorkflowTransition(ctx, task, session, live, result, trigger)
+		if wfmodels.IsReworkRefusal(err) {
+			// The task waits for a person. Retrying cannot change that.
+			return false, nil
+		}
 		if err != nil {
 			return false, err
 		}

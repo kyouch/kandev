@@ -507,6 +507,7 @@ func workflowStepFromAdminConfig(value pluginsdk.WorkflowStepConfiguration, curr
 	}
 	if current != nil {
 		step.SessionTarget = current.SessionTarget
+		step.ReworkLimit = current.ReworkLimit
 		step.Events.OnExit = append([]workflowmodels.OnExitAction(nil), current.Events.OnExit...)
 		step.Events.OnComment = append([]workflowmodels.GenericAction(nil), current.Events.OnComment...)
 		step.Events.OnBlockerResolved = append([]workflowmodels.GenericAction(nil), current.Events.OnBlockerResolved...)

@@ -20,7 +20,7 @@ func TestWorkspaceCloneSteps(t *testing.T) {
 	_, err := database.Exec(`DELETE FROM workflow_steps WHERE workflow_id = 'wf-test'`)
 	require.NoError(t, err)
 	first := &models.WorkflowStep{ID: "first", WorkflowID: "wf-test", Name: "First", Position: 0, IsStartStep: true, Prompt: "plan", Color: "blue", AllowManualMove: true, ShowInCommandPanel: true}
-	last := &models.WorkflowStep{ID: "last", WorkflowID: "wf-test", Name: "Last", Position: 1, Prompt: "finish", AgentProfileID: "profile", WIPLimit: 4, PullFromStepID: first.ID, SessionTarget: &models.WorkflowSessionTarget{Kind: models.WorkflowSessionTargetStep, StepID: first.ID}, StageType: models.StageTypeReview, AutoArchiveAfterHours: 24, AutoAdvanceRequiresSignal: true, CancelTriggersTurnComplete: true, CompleteTaskOnEnter: true, DisableUnclassifiedFallback: true, Events: models.StepEvents{OnTurnComplete: []models.OnTurnCompleteAction{{Type: models.OnTurnCompleteMoveToStep, Config: map[string]any{"step_id": first.ID}}}, OnComment: []models.GenericAction{{Type: models.GenericActionQueueRun, Config: map[string]any{"task_id": "this"}}}}}
+	last := &models.WorkflowStep{ID: "last", WorkflowID: "wf-test", Name: "Last", Position: 1, Prompt: "finish", AgentProfileID: "profile", WIPLimit: 4, ReworkLimit: 3, PullFromStepID: first.ID, SessionTarget: &models.WorkflowSessionTarget{Kind: models.WorkflowSessionTargetStep, StepID: first.ID}, StageType: models.StageTypeReview, AutoArchiveAfterHours: 24, AutoAdvanceRequiresSignal: true, CancelTriggersTurnComplete: true, CompleteTaskOnEnter: true, DisableUnclassifiedFallback: true, Events: models.StepEvents{OnTurnComplete: []models.OnTurnCompleteAction{{Type: models.OnTurnCompleteMoveToStep, Config: map[string]any{"step_id": first.ID}}}, OnComment: []models.GenericAction{{Type: models.GenericActionQueueRun, Config: map[string]any{"task_id": "this"}}}}}
 	require.NoError(t, repo.CreateStep(ctx, first))
 	require.NoError(t, repo.CreateStep(ctx, last))
 	_, err = database.Exec(`INSERT INTO workflows (id, workspace_id, name, created_at, updated_at) VALUES ('wf-copy', '', 'Copy', datetime('now'), datetime('now'))`)
@@ -47,6 +47,7 @@ func TestWorkspaceCloneSteps(t *testing.T) {
 	require.Equal(t, last.AgentProfileID, stored[1].AgentProfileID)
 	require.Equal(t, last.AutoArchiveAfterHours, stored[1].AutoArchiveAfterHours)
 	require.Equal(t, last.WIPLimit, stored[1].WIPLimit)
+	require.Equal(t, last.ReworkLimit, stored[1].ReworkLimit)
 	require.Equal(t, last.StageType, stored[1].StageType)
 	require.True(t, stored[1].AutoAdvanceRequiresSignal)
 	require.True(t, stored[1].CancelTriggersTurnComplete)

@@ -336,6 +336,7 @@ function createStepResponse(
     show_in_command_panel: booleanValue(input.show_in_command_panel, false),
     auto_advance_requires_signal: booleanValue(input.auto_advance_requires_signal, false),
     wip_limit: numberValue(input.wip_limit, 0),
+    rework_limit: numberValue(input.rework_limit, 0),
     pull_from_step_id: optionalString(input.pull_from_step_id),
     created_at: now,
     updated_at: now,
@@ -366,6 +367,7 @@ function updateStepResponse(
     "agent_profile_id",
     "auto_advance_requires_signal",
     "wip_limit",
+    "rework_limit",
     "pull_from_step_id",
   ] as const;
   for (const field of fields) {
@@ -457,6 +459,7 @@ function stepsFromTemplate(
     show_in_command_panel: definition.show_in_command_panel ?? false,
     auto_advance_requires_signal: false,
     wip_limit: definition.wip_limit ?? 0,
+    rework_limit: definition.rework_limit ?? 0,
     pull_from_step_id: definition.pull_from_step_id
       ? (idMap.get(definition.pull_from_step_id) ?? null)
       : null,
@@ -516,6 +519,7 @@ function importPortableWorkflow(state: DemoWorkflowRuntimeSnapshot, portable: Po
     auto_archive_after_hours: portableStep.auto_archive_after_hours,
     auto_advance_requires_signal: portableStep.auto_advance_requires_signal ?? false,
     wip_limit: portableStep.wip_limit ?? 0,
+    rework_limit: portableStep.rework_limit ?? 0,
     pull_from_step_id:
       portableStep.pull_from_step_position === undefined
         ? null

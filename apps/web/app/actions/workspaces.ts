@@ -490,6 +490,7 @@ type BackendTemplateStep = {
   auto_advance_requires_signal?: boolean;
   cancel_triggers_turn_complete?: boolean;
   wip_limit?: number;
+  rework_limit?: number;
   pull_from_step_id?: string | null;
 };
 
@@ -552,6 +553,7 @@ type BackendWorkflowStep = {
   auto_advance_requires_signal?: boolean;
   cancel_triggers_turn_complete?: boolean;
   wip_limit?: number;
+  rework_limit?: number;
   pull_from_step_id?: string | null;
   stage_type?: WorkflowStep["stage_type"];
   created_at: string;
@@ -584,6 +586,7 @@ const transformWorkflowStep = (step: BackendWorkflowStep): WorkflowStep => ({
   auto_advance_requires_signal: step.auto_advance_requires_signal,
   cancel_triggers_turn_complete: step.cancel_triggers_turn_complete,
   wip_limit: step.wip_limit ?? 0,
+  rework_limit: step.rework_limit ?? 0,
   pull_from_step_id: step.pull_from_step_id ?? null,
   stage_type: step.stage_type,
   created_at: step.created_at,
@@ -631,6 +634,7 @@ export async function createWorkflowStepAction(payload: {
   allow_manual_move?: boolean;
   auto_advance_requires_signal?: boolean;
   wip_limit?: number;
+  rework_limit?: number;
   pull_from_step_id?: string | null;
   stage_type?: WorkflowStep["stage_type"];
   cancel_triggers_turn_complete?: boolean;
@@ -652,6 +656,7 @@ export async function createWorkflowStepAction(payload: {
     agent_profile_id: payload.agent_profile_id,
     session_target: payload.session_target,
     wip_limit: payload.wip_limit ?? 0,
+    rework_limit: payload.rework_limit ?? 0,
     pull_from_step_id: payload.pull_from_step_id ?? "",
     stage_type: payload.stage_type,
     complete_task_on_enter: payload.complete_task_on_enter ?? false,
@@ -688,6 +693,7 @@ export async function updateWorkflowStepAction(
       | "auto_advance_requires_signal"
       | "cancel_triggers_turn_complete"
       | "wip_limit"
+      | "rework_limit"
       | "pull_from_step_id"
       | "stage_type"
       | "profile_session_start_policy"

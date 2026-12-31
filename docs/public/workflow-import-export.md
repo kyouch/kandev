@@ -107,7 +107,7 @@ workflows:
 
 | Field | Type | Validation |
 |-------|------|------------|
-| `version` | integer | Must be `1`, `2`, `3`, `4`, or `5`. Initial-agent rules require `5`. Profile descriptors with configuration options require at least `3`; completion conditions require `4`. |
+| `version` | integer | Must be `1`, `2`, `3`, `4`, `5`, or `6`. A return limit requires `6`. Initial-agent rules require at least `5`. Profile descriptors with configuration options require at least `3`; completion conditions require `4`. |
 | `type` | string | Must be exactly `kandev_workflow`. |
 | `workflows` | list | Must contain at least one item. |
 
@@ -197,6 +197,7 @@ IDs, workspace ID, ordering among workflows, source/sync ownership, style, visib
 | `auto_advance_requires_signal` | boolean | Always exported. `true` makes `on_turn_complete` transitions wait for `step_complete_kandev`; missing input is `false`. |
 | `cancel_triggers_turn_complete` | boolean | Always exported. `true` lets an explicit user cancellation run the step's normal `on_turn_complete` actions after the cancelled turn settles; missing input is `false`. Pending clarification and non-user interruption/failure paths are not eligible. |
 | `wip_limit` | integer | Omitted when `0`. Must be non-negative; `0` is unlimited. |
+| `rework_limit` | integer | Optional in version 6. Omitted when `0`. Must be non-negative; `0` is unlimited. How often a task may return to this step before it waits for a person. |
 | `pull_from_step_position` | integer | Optional feeder reference using another step's `position`. It must exist, cannot point to itself, and cannot form a pull cycle. |
 
 Version 5 stores each `select_agent_profile` entry in `on_enter` with a
@@ -216,6 +217,9 @@ Kandev versions reject version 3 instead of ignoring the new options.
 Version 4 retains the version 3 rules and adds `completion_conditions` for
 workflow steps. Older Kandev versions reject version 4 instead of ignoring the
 completion policy. Keep the condition object intact when copying the document.
+
+Version 6 adds `rework_limit` for workflow steps. Kandev exports it only when a
+step has a limit.
 
 If a source step is missing, later than its target, or invalid after a sync
 edit, import and sync report a validation error. Kandev does not silently pick
@@ -419,7 +423,7 @@ After import, assign a workflow default or affected step agent profile if the de
 
 ## Troubleshooting
 
-- **`unsupported export version/type`:** use `type: kandev_workflow` and a supported version. Profile options require version 3, and completion conditions require version 4; older Kandev versions cannot read those formats.
+- **`unsupported export version/type`:** use `type: kandev_workflow` and a supported version. Profile options require version 3, completion conditions require version 4, and a return limit requires version 6; older Kandev versions cannot read those formats.
 - **Duplicate step position:** give every step in that workflow a unique integer and update every position reference.
 - **Missing `step_position`:** portable `move_to_step` never accepts a database or template `step_id`.
 - **Pull reference error:** ensure the target position exists, is not the same step, and does not participate in a cycle.

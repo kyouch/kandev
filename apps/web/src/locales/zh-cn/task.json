@@ -4245,5 +4245,13 @@
   "panelEnvironmentSetup": "环境配置",
   "environmentSetupOpenProfile": "打开配置设置",
   "fileBrowserWorkspaceEnded": "此工作区已结束，文件不可用。",
-  "backgroundResources": "资源"
+  "backgroundResources": "资源",
+  "reworkHoldTitle": "等待你处理。",
+  "reworkHoldReason_one": "已退回到 {{step}} {{count}} 次，达到上限。",
+  "reworkHoldReason_other": "已退回到 {{step}} {{count}} 次，达到上限。",
+  "reworkHoldReasonStepRemoved_one": "已退回 {{count}} 次，达到上限。",
+  "reworkHoldReasonStepRemoved_other": "已退回 {{count}} 次，达到上限。",
+  "reworkHoldFindings": "最近的问题",
+  "reworkHoldSendBack": "退回到 {{step}}",
+  "reworkHoldSendBackFailed": "无法退回任务，请重试。"
 }

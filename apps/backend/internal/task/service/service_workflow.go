@@ -939,6 +939,7 @@ func (s *Service) MoveTaskWithOptions(
 
 	_, err = s.updateMovedTask(moveCtx, task, oldStepID, targetStep, admittedState, opts, admission)
 	if err != nil {
+		s.holdRefusedReworkMove(moveCtx, id, oldStepID, workflowStepID, entryOptions, err)
 		s.logger.Error("failed to move task", zap.String("task_id", id), zap.Error(err))
 		return nil, err
 	}

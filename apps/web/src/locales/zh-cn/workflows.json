@@ -557,5 +557,9 @@
   "stepOptionAutoArchive": "自动归档",
   "stepOptionAutoArchiveDescription": "归档停留在此步骤中的任务。",
   "stepOptionArchiveHours": "归档前的小时数",
-  "stepOptionHoldDescription": "将此步骤标记为保留步骤。它不会启动、停止或移动任务。"
+  "stepOptionHoldDescription": "将此步骤标记为保留步骤。它不会启动、停止或移动任务。",
+  "stepOptionReworkLimit": "限制退回次数",
+  "stepOptionReworkLimitDescription": "在你未介入的情况下退回达到此次数后，任务会等待你处理。",
+  "stepCardReworkLimit_one": "退回 {{count}} 次后等待你处理",
+  "stepCardReworkLimit_other": "退回 {{count}} 次后等待你处理"
 }

@@ -81,6 +81,7 @@ function toDraftStep(
     auto_advance_requires_signal: definition.auto_advance_requires_signal,
     cancel_triggers_turn_complete: definition.cancel_triggers_turn_complete,
     wip_limit: definition.wip_limit,
+    rework_limit: definition.rework_limit,
     pull_from_step_id: definition.pull_from_step_id
       ? (definitionIds.get(definition.pull_from_step_id) ?? definition.pull_from_step_id)
       : definition.pull_from_step_id,

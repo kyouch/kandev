@@ -90,6 +90,7 @@ import { TaskMarkdownFileLinkProvider } from "@/components/shared/task-markdown-
 import { statusSummaryTaskError } from "@/lib/task-status-summary";
 import { LaunchQueueStatus } from "./launch-queue-status";
 import { WipQueueStatus } from "./wip-queue-status";
+import { ReworkHoldNotice } from "./rework-hold-notice";
 import { WorkflowCompletionStatus } from "./workflow-completion-status";
 import { useLateClarificationMessage } from "@/hooks/use-late-clarification-message";
 import { JumpToLatestButton } from "./chat/jump-to-latest-button";
@@ -1989,6 +1990,9 @@ function SessionChatPanel({
                 taskId={summaryTaskId}
                 summary={launchStatusSummary?.workflow_completion}
               />
+            )}
+            {!hideLaunchQueueStatus && (
+              <ReworkHoldNotice taskId={summaryTaskId} hold={launchStatusSummary?.rework_hold} />
             )}
             <div ref={launchQueueStatusRef} className="shrink-0">
               {!hideLaunchQueueStatus && (

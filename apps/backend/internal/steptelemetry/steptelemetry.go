@@ -120,3 +120,31 @@ func HumanOrSystemActor(ctx context.Context) (ActorKind, string) {
 	}
 	return ActorSystem, ""
 }
+
+type personMessageContextKey struct{}
+
+// WithPersonMessage marks ctx as handling a message a person wrote. A step move
+// caused by that message is the person's decision, while the ledger still
+// attributes the resulting engine transition to the session that ran it.
+func WithPersonMessage(ctx context.Context) context.Context {
+	return context.WithValue(ctx, personMessageContextKey{}, true)
+}
+
+// MovedByPerson reports whether a person decided the move on ctx: a board, bulk,
+// edit or transfer move by a human, or a message a person wrote. Stopping a turn
+// is not a decision to move the task.
+func MovedByPerson(ctx context.Context) bool {
+	if marked, _ := ctx.Value(personMessageContextKey{}).(bool); marked {
+		return true
+	}
+	a := FromContext(ctx)
+	if a.ActorKind != ActorHuman {
+		return false
+	}
+	switch a.Trigger {
+	case TriggerManualMove, TriggerBulkMove, TriggerTaskUpdate, TriggerTaskTransfer:
+		return true
+	default:
+		return false
+	}
+}

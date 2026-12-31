@@ -335,6 +335,9 @@ func (p *Projector) restorePersistedState(ctx context.Context, taskID string, st
 	if err := p.restoreWorkflowCompletion(ctx, taskID, state); err != nil {
 		return err
 	}
+	if err := p.restoreReworkHold(ctx, taskID, state); err != nil {
+		return err
+	}
 	if err := p.restoreQuotaWait(ctx, taskID, state); err != nil {
 		return err
 	}
@@ -349,6 +352,8 @@ func applySummaryBaseline(state *projectionState, summary *TaskStatusSummary) {
 	state.completionGateObserved = summary.CompletionGate != nil
 	state.workflowCompletion = cloneWorkflowCompletion(summary.WorkflowCompletion)
 	state.workflowCompletionObserved = summary.WorkflowCompletion != nil
+	state.reworkHold = cloneReworkHold(summary.ReworkHold)
+	state.reworkHoldObserved = summary.ReworkHold != nil
 	state.unreadBaseline = slices.Clone(summary.UnreadSessionIDs)
 	state.quotaWait = cloneQuotaWait(summary.QuotaWait)
 	state.quotaWaitObserved = summary.QuotaWait != nil

@@ -35,6 +35,7 @@ func deriveSummary(state *projectionState) TaskStatusSummary {
 		LaunchQueue:         cloneLaunchQueue(state.launchQueue),
 		CompletionGate:      cloneCompletionGate(state.completionGate),
 		WorkflowCompletion:  cloneWorkflowCompletion(state.workflowCompletion),
+		ReworkHold:          cloneReworkHold(state.reworkHold),
 		UnreadSessionIDs:    deriveUnreadSessionIDs(state),
 		QuotaWait:           cloneQuotaWait(state.quotaWait),
 	}

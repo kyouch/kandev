@@ -3036,10 +3036,13 @@ func (h *Handlers) handleStepComplete(ctx context.Context, msg *ws.Message) (*ws
 		return errMsg, err
 	}
 
-	advances, note, outcomeReason, advancesKnown := h.resolveStepCompletionAdvances(ctx, task.WorkflowStepID)
+	advances, note, outcomeReason, advancesKnown := h.resolveStepCompletionAdvances(ctx, task.ID, task.WorkflowStepID)
 	outcomeStatus := models.StepCompletionOutcomePending
 	if advancesKnown && !advances {
 		outcomeStatus = models.StepCompletionOutcomeNotConfigured
+		if outcomeReason == models.StepCompletionReasonReworkHold {
+			outcomeStatus = models.StepCompletionOutcomeBlocked
+		}
 		h.persistStepCompletionReceiptOutcome(ctx, req.SessionID, signal.SignalID, outcomeStatus, outcomeReason)
 	}
 	response := map[string]interface{}{
@@ -3082,7 +3085,7 @@ func (h *Handlers) handleStepComplete(ctx context.Context, msg *ws.Message) (*ws
 // a signal that changes nothing. ok is false (reason and note ignored) when the
 // current step cannot be resolved: the caller must never guess this field into
 // existence.
-func (h *Handlers) resolveStepCompletionAdvances(ctx context.Context, workflowStepID string) (advances bool, note, reason string, ok bool) {
+func (h *Handlers) resolveStepCompletionAdvances(ctx context.Context, taskID, workflowStepID string) (advances bool, note, reason string, ok bool) {
 	if h.workflowCtrl == nil || workflowStepID == "" {
 		return false, "", "", false
 	}
@@ -3096,6 +3099,12 @@ func (h *Handlers) resolveStepCompletionAdvances(ctx context.Context, workflowSt
 	if !resp.Step.AdvancesOnTurnComplete() {
 		return false, "this step has no on_turn_complete move that runs automatically, " +
 			"so the signal will not move the task", models.StepCompletionReasonNoAutomaticMove, true
+	}
+	if h.taskSvc != nil {
+		if _, holdErr := h.taskSvc.GetReworkHold(ctx, taskID); holdErr == nil {
+			return false, "the task waits for a person after a rework limit was reached, " +
+				"so the signal will not move the task", models.StepCompletionReasonReworkHold, true
+		}
 	}
 	return true, "", "", true
 }

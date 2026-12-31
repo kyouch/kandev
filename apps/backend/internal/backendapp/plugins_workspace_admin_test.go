@@ -205,6 +205,10 @@ func TestPluginsWorkspaceAdminUsesValidatedVersionedDomainOperations(t *testing.
 	require.NoError(t, err)
 	currentFirstStep, err := services.Workflow.GetStep(ctx, firstStep.ID)
 	require.NoError(t, err)
+	limitedStep := *currentFirstStep
+	limitedStep.ReworkLimit = 3
+	require.Equal(t, 3, workflowStepFromAdminConfig(adminStepConfig(&limitedStep), &limitedStep).ReworkLimit,
+		"a plugin that does not know the rework limit must not clear it")
 	staleStepUpdate := workflowStepFromAdminConfig(adminStepConfig(currentFirstStep), currentFirstStep)
 	_, err = services.Workflow.UpdateStepWithStartStepUpdatesIfUnchanged(ctx, staleStepUpdate,
 		workflowAModel.UpdatedAt, firstStep.UpdatedAt)

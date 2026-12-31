@@ -109,6 +109,7 @@ describe("step settings", () => {
 
     renderPanel({
       wip_limit: 3,
+      rework_limit: 3,
       pull_from_step_id: "done",
       allow_manual_move: false,
       show_in_command_panel: false,
@@ -126,6 +127,7 @@ describe("step settings", () => {
       "Start with a clean context",
       "Move on after I cancel a turn",
       "Block manual moves",
+      "Limit returns",
       "Task limit",
       "Pull tasks from",
       "Hidden from command panel",
@@ -141,6 +143,7 @@ describe("step settings", () => {
       "clean-context",
       "agent-overrides",
       "block-manual-moves",
+      "rework-limit",
       "task-limit",
       "pull-from",
       "hide-command-panel",
@@ -162,6 +165,7 @@ describe("step settings", () => {
       "continue-after-cancel",
       "block-manual-moves",
       "complete-task",
+      "rework-limit",
       "hide-command-panel",
       "auto-archive",
       "hold",
@@ -184,6 +188,17 @@ describe("changing step settings", () => {
     expect(latest.step.wip_limit).toBe(0);
     expect(latest.step.pull_from_step_id).toBe("");
     expect(optionTitles()).toEqual(["Hold step"]);
+  });
+
+  // @covers AC-TASKS-REWORK-LIMIT-002.4
+  it("starts the return limit at three and turns it off when removed", () => {
+    const latest = renderPanel();
+    addOption("rework-limit");
+    expect(latest.step.rework_limit).toBe(3);
+    fireEvent.change(screen.getByTestId("review-rework-limit-input"), { target: { value: "5" } });
+    expect(latest.step.rework_limit).toBe(5);
+    fireEvent.click(screen.getByRole("button", { name: "Remove Limit returns" }));
+    expect(latest.step.rework_limit).toBe(0);
   });
 
   it("keeps the limit while its field is being retyped", () => {

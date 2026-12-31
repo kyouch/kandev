@@ -4245,5 +4245,13 @@
   "panelEnvironmentSetup": "環境設定",
   "environmentSetupOpenProfile": "プロファイル設定を開く",
   "fileBrowserWorkspaceEnded": "このワークスペースは終了しました。ファイルは利用できません。",
-  "backgroundResources": "リソース"
+  "backgroundResources": "リソース",
+  "reworkHoldTitle": "あなたの対応待ちです。",
+  "reworkHoldReason_one": "{{step}} に {{count}} 回差し戻されました。上限に達しています。",
+  "reworkHoldReason_other": "{{step}} に {{count}} 回差し戻されました。上限に達しています。",
+  "reworkHoldReasonStepRemoved_one": "{{count}} 回差し戻されました。上限に達しています。",
+  "reworkHoldReasonStepRemoved_other": "{{count}} 回差し戻されました。上限に達しています。",
+  "reworkHoldFindings": "最後の指摘",
+  "reworkHoldSendBack": "{{step}} に差し戻す",
+  "reworkHoldSendBackFailed": "タスクを差し戻せませんでした。もう一度お試しください。"
 }

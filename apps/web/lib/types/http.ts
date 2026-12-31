@@ -159,6 +159,7 @@ export type StepDefinition = {
   auto_advance_requires_signal?: boolean;
   cancel_triggers_turn_complete?: boolean;
   wip_limit?: number;
+  rework_limit?: number;
   pull_from_step_id?: string | null;
 };
 
@@ -183,6 +184,7 @@ export type WorkflowStep = {
   complete_task_on_enter?: boolean;
   completion_conditions?: WorkflowCompletionConditions | null;
   wip_limit?: number;
+  rework_limit?: number;
   pull_from_step_id?: string | null;
   /**
    * Phase 2 (ADR-0004) semantic UX hint. Backend code does not branch on this;
@@ -652,6 +654,7 @@ export type WorkflowStepDTO = {
   session_target?: WorkflowSessionTarget | null;
   stage_type?: "work" | "review" | "approval" | "custom" | "hold";
   wip_limit?: number;
+  rework_limit?: number;
   pull_from_step_id?: string | null;
   complete_task_on_enter: boolean;
   completion_conditions?: WorkflowCompletionConditions | null;
@@ -1517,6 +1520,7 @@ export type StepPortable = {
   auto_advance_requires_signal: boolean;
   cancel_triggers_turn_complete: boolean;
   wip_limit?: number;
+  rework_limit?: number;
   pull_from_step_position?: number;
 };
 

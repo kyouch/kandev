@@ -86,6 +86,9 @@ type TaskStatusSummary struct {
 	// WorkflowCompletion is the bounded provider-proof state for the current
 	// automatic exit. It remains separate from task completion criteria.
 	WorkflowCompletion *WorkflowCompletionSummary `json:"workflow_completion,omitempty"`
+	// ReworkHold is present while the task waits for a person after a workflow
+	// step's rework limit was reached.
+	ReworkHold *ReworkHoldSummary `json:"rework_hold,omitempty"`
 	// UnreadSessionIDs lists, sorted, the task's sessions that have an unread
 	// transcript-visible message. The task is unread when it is non-empty.
 	// Omitted when empty.
@@ -287,6 +290,9 @@ func (s TaskStatusSummary) Validate() error {
 		return err
 	}
 	if err := validateCompletionGate(s.CompletionGate); err != nil {
+		return err
+	}
+	if err := validateReworkHold(s.ReworkHold); err != nil {
 		return err
 	}
 	return validateWorkflowCompletion(s.WorkflowCompletion)
@@ -542,6 +548,7 @@ func (s TaskStatusSummary) SemanticJSON() ([]byte, error) {
 		LaunchQueue:         s.LaunchQueue,
 		CompletionGate:      s.CompletionGate,
 		WorkflowCompletion:  s.WorkflowCompletion,
+		ReworkHold:          s.ReworkHold,
 		UnreadSessionIDs:    s.UnreadSessionIDs,
 		QuotaWait:           s.QuotaWait,
 	})
@@ -564,6 +571,7 @@ type semanticPayload struct {
 	LaunchQueue         *LaunchQueueSummary        `json:"launch_queue,omitempty"`
 	CompletionGate      *CompletionGateSummary     `json:"completion_gate,omitempty"`
 	WorkflowCompletion  *WorkflowCompletionSummary `json:"workflow_completion,omitempty"`
+	ReworkHold          *ReworkHoldSummary         `json:"rework_hold,omitempty"`
 	UnreadSessionIDs    []string                   `json:"unread_session_ids,omitempty"`
 	QuotaWait           *QuotaWaitSummary          `json:"quota_wait,omitempty"`
 }

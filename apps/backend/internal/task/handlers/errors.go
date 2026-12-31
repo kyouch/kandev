@@ -12,6 +12,7 @@ import (
 	taskrepository "github.com/kandev/kandev/internal/task/repository"
 	taskrepo "github.com/kandev/kandev/internal/task/repository/sqlite"
 	"github.com/kandev/kandev/internal/task/service"
+	wfmodels "github.com/kandev/kandev/internal/workflow/models"
 	workflowmove "github.com/kandev/kandev/internal/workflow/move"
 	"github.com/kandev/kandev/internal/worktree"
 	ws "github.com/kandev/kandev/pkg/websocket"
@@ -28,6 +29,7 @@ const (
 	moveConflictCodeDifferentWorkspace  = "task_move_different_workspace"
 	moveConflictCodeWorkflowStep        = "task_move_workflow_step"
 	moveConflictCodeWIPLimit            = "task_move_wip_limit"
+	moveConflictCodeReworkLimit         = "task_move_rework_limit"
 	moveConflictCodePending             = "task_move_pending"
 	moveConflictCodeExecutorUnavailable = "task_move_executor_unavailable"
 	moveConflictCodeWorkflowChange      = "workflow_change_conflict"
@@ -401,6 +403,9 @@ func moveConflictCode(err error) string {
 	}
 	if errors.Is(err, workflowmove.ErrMoveConflict) {
 		return moveConflictCodePending
+	}
+	if wfmodels.IsReworkRefusal(err) {
+		return moveConflictCodeReworkLimit
 	}
 	if errors.Is(err, service.ErrWorkflowStepChoiceConflict) {
 		return moveConflictCodeWorkflowRouting

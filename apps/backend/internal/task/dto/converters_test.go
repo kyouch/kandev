@@ -167,6 +167,7 @@ func TestFromWorkflowStep_PreservesWIPFields(t *testing.T) {
 		WorkflowID:     "wf-1",
 		Name:           "Work",
 		WIPLimit:       3,
+		ReworkLimit:    2,
 		PullFromStepID: "queue-step",
 	}
 
@@ -174,6 +175,9 @@ func TestFromWorkflowStep_PreservesWIPFields(t *testing.T) {
 
 	if got.WIPLimit != 3 {
 		t.Fatalf("WIPLimit = %d, want 3", got.WIPLimit)
+	}
+	if got.ReworkLimit != 2 {
+		t.Fatalf("ReworkLimit = %d, want 2", got.ReworkLimit)
 	}
 	if got.PullFromStepID != "queue-step" {
 		t.Fatalf("PullFromStepID = %q, want queue-step", got.PullFromStepID)

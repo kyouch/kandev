@@ -23,6 +23,7 @@ import (
 	"github.com/kandev/kandev/internal/orchestrator"
 	"github.com/kandev/kandev/internal/orchestrator/executor"
 	"github.com/kandev/kandev/internal/orchestrator/messagequeue"
+	"github.com/kandev/kandev/internal/steptelemetry"
 	"github.com/kandev/kandev/internal/sysprompt"
 	"github.com/kandev/kandev/internal/task/dto"
 	"github.com/kandev/kandev/internal/task/models"
@@ -964,7 +965,9 @@ func (h *MessageHandlers) wsAddMessage(ctx context.Context, msg *ws.Message) (*w
 	if h.orchestrator != nil {
 		submittedSessionID := req.TaskSessionID
 		var turnStartErr error
-		turnStartResult, turnStartErr = h.orchestrator.ProcessOnTurnStart(ctx, req.TaskID, req.TaskSessionID)
+		turnStartResult, turnStartErr = h.orchestrator.ProcessOnTurnStart(
+			steptelemetry.WithPersonMessage(ctx), req.TaskID, req.TaskSessionID,
+		)
 		if turnStartErr != nil {
 			h.logger.Warn("failed to process on_turn_start",
 				zap.String("task_id", req.TaskID),

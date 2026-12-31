@@ -26,6 +26,7 @@ func FromWorkflowStep(step *wfmodels.WorkflowStep) WorkflowStepDTO {
 		DisableUnclassifiedFallback: step.DisableUnclassifiedFallback,
 		SessionTarget:               wfmodels.CloneWorkflowSessionTarget(step.SessionTarget),
 		WIPLimit:                    step.WIPLimit,
+		ReworkLimit:                 step.ReworkLimit,
 		PullFromStepID:              step.PullFromStepID,
 		StageType:                   string(step.StageType),
 		AutoAdvanceRequiresSignal:   step.AutoAdvanceRequiresSignal,

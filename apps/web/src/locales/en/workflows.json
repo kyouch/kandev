@@ -557,5 +557,9 @@
   "stepOptionAutoArchive": "Archive automatically",
   "stepOptionAutoArchiveDescription": "Archives tasks that stay in this step.",
   "stepOptionArchiveHours": "Hours before archiving",
-  "stepOptionHoldDescription": "Labels this step as a hold step. It does not start, stop or move tasks."
+  "stepOptionHoldDescription": "Labels this step as a hold step. It does not start, stop or move tasks.",
+  "stepOptionReworkLimit": "Limit returns",
+  "stepOptionReworkLimitDescription": "After this many returns without you, the task waits for you.",
+  "stepCardReworkLimit_one": "waits for you after {{count}} return",
+  "stepCardReworkLimit_other": "waits for you after {{count}} returns"
 }

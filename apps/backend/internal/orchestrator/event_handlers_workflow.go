@@ -268,6 +268,9 @@ func (s *Service) shouldRunLegacyTurnCompletion(
 	if s.turnCompleteBlockedByUserInput(ctx, task.ID, session.ID, session) {
 		return false
 	}
+	if s.stopTurnEndOnReworkHold(ctx, task, session, currentStep, cause) {
+		return false
+	}
 	if cause != turnCompletionCauseUserCancellation && currentStep.AutoAdvanceRequiresSignal {
 		_, has := s.matchingStepCompletionSignal(ctx, task.ID, currentStep.ID, session)
 		if !has {
@@ -609,6 +612,9 @@ func (s *Service) executeStepTransition(ctx context.Context, taskID, sessionID s
 	applied, err := s.updateTransitionTaskWithCapacityAndEffect(transitionCtx, task, fromStepID, targetStep)
 	if err != nil {
 		s.recordCompletionGateRefusal(ctx, taskID, fromStepID, sessionID, err)
+		s.recordReworkRefusal(ctx, models.ReworkReturn{
+			TaskID: taskID, FromStepID: fromStepID, TargetStepID: toStepID, Findings: reworkFindings(consumedSignal),
+		}, err)
 		s.logger.Warn("workflow transition rejected or failed",
 			zap.String("task_id", taskID),
 			zap.String("from_step", fromStep.Name),
@@ -5880,6 +5886,14 @@ func (s *Service) applyPendingMove(ctx context.Context, taskID, sessionID string
 		// A rejected source check leaves the pending row armed for exact cleanup.
 		s.discardPendingMove(deferredMoveCtx, taskID, sessionID, move, record, "superseded")
 		return
+	} else if wfmodels.IsReworkRefusal(transitionErr) {
+		refused := models.ReworkReturn{TaskID: taskID, FromStepID: fromStepID, TargetStepID: move.WorkflowStepID}
+		if move.EntryOptions != nil {
+			refused.Findings = move.EntryOptions.Instructions
+		}
+		s.recordReworkRefusal(deferredMoveCtx, refused, transitionErr)
+		s.discardPendingMove(deferredMoveCtx, taskID, sessionID, move, record, "rework_limit")
+		return
 	} else if transitionErr != nil {
 		s.logger.Error("failed to apply pending move transition",
 			zap.String("task_id", taskID),
@@ -9118,6 +9132,9 @@ func (s *Service) prepareEngineTurnCompletion(
 	if s.turnCompleteBlockedByUserInput(ctx, taskID, session.ID, session) {
 		return currentStep, false, ctx
 	}
+	if s.stopTurnEndOnReworkHold(ctx, task, session, currentStep, cause) {
+		return currentStep, false, ctx
+	}
 	if cause == turnCompletionCauseUserCancellation && !currentStep.CancelTriggersTurnComplete {
 		s.logger.Debug("user cancellation completion is disabled for step",
 			zap.String("task_id", taskID),
@@ -9563,7 +9580,10 @@ func (s *Service) applyEngineTransitionWithCommitResultMode(
 		}
 		ctx = completionCtx
 	}
-	if sessionLifecycle && !terminalTarget {
+	// These moves can still be refused, so the task leaves its step only after
+	// the commit.
+	exitAfterCommit := terminalTarget || targetStep.ReworkLimit > 0
+	if sessionLifecycle && !exitAfterCommit {
 		s.processOnExit(ctx, taskID, session, fromStep)
 	}
 
@@ -9586,6 +9606,9 @@ func (s *Service) applyEngineTransitionWithCommitResultMode(
 	if err != nil {
 		s.releaseTurnCompletionGenerationForCompletion(ctx, taskID, result.FromStepID, session)
 		s.recordCompletionGateRefusal(ctx, taskID, result.FromStepID, session.ID, err)
+		s.recordReworkRefusal(ctx, models.ReworkReturn{
+			TaskID: taskID, FromStepID: result.FromStepID, TargetStepID: result.ToStepID, Findings: reworkFindings(consumedSignal),
+		}, err)
 		recordWorkflowTransitionError(ctx, err)
 		s.logger.Error("failed to apply engine transition",
 			zap.String("task_id", taskID),
@@ -9608,7 +9631,7 @@ func (s *Service) applyEngineTransitionWithCommitResultMode(
 	}
 	s.recordWorkflowReviewOfferAfterTransition(ctx, taskID, result.FromStepID, result.ToStepID, session.ID, consumedSignal)
 
-	if sessionLifecycle && terminalTarget {
+	if sessionLifecycle && exitAfterCommit {
 		s.processOnExit(ctx, taskID, session, fromStep)
 	}
 

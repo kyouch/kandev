@@ -70,6 +70,7 @@ import { useTaskStatusSummary } from "@/hooks/domains/task/use-task-status-summa
 import { useResponsiveBreakpoint } from "@/hooks/use-responsive-breakpoint";
 import { LaunchQueueStatus } from "../launch-queue-status";
 import { WipQueueStatus } from "../wip-queue-status";
+import { ReworkHoldNotice } from "../rework-hold-notice";
 import { WorkflowCompletionStatus } from "../workflow-completion-status";
 import type { TaskTopbarRepository } from "../task-page-content-helpers";
 import type { PendingInputFallback } from "@/hooks/use-task-pending-input";
@@ -221,6 +222,7 @@ function MobileChatPanelContent({
         taskId={activeTaskId}
         summary={launchStatusSummary?.workflow_completion}
       />
+      <ReworkHoldNotice taskId={activeTaskId} hold={launchStatusSummary?.rework_hold} />
       <LaunchQueueStatus queue={launchStatusSummary?.launch_queue} />
       <WipQueueStatus taskId={activeTaskId} />
       {isPassthroughMode ? (

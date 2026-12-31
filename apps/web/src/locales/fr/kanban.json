@@ -141,5 +141,8 @@
   "selectTasks": "Sélectionner des tâches",
   "cancelTaskSelection": "Annuler la sélection",
   "groupTasksIntoSectionsByWorkflowStep": "Regroupez les tâches en sections par étape de flux de travail, flux de travail, dépôt, valeurs fournies par les plugins ou aucun regroupement.",
-  "graph": "Graphique"
+  "graph": "Graphique",
+  "reworkHold_one": "En attente de vous : renvoyée {{count}} fois",
+  "reworkHold_other": "En attente de vous : renvoyée {{count}} fois",
+  "reworkHold_many": "En attente de vous : renvoyée {{count}} fois"
 }

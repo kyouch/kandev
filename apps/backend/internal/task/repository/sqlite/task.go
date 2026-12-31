@@ -3732,12 +3732,16 @@ func (r *Repository) PromoteQueuedTaskIfWorkflowStepHasCapacityAndDependenciesRe
 	return r.promoteQueuedTaskIfWorkflowStepHasCapacity(ctx, task, fromStepID, destinationStepID, limit, true)
 }
 
-// queuedPromotionBlocked reports whether a management fence or, when required,
-// an unresolved predecessor prevents the promotion.
+// queuedPromotionBlocked reports whether a management fence, a rework hold or,
+// when required, an unresolved predecessor prevents the promotion.
 func (r *Repository) queuedPromotionBlocked(
 	ctx context.Context, tx *sql.Tx, task *models.Task, requireDependenciesResolved bool,
 ) (bool, error) {
 	blocked, err := r.deferredTaskManagementFenceBlocksPromotion(ctx, tx, task)
+	if err != nil || blocked {
+		return blocked, err
+	}
+	blocked, err = r.reworkHeldTx(ctx, tx, task.ID)
 	if err != nil || blocked || !requireDependenciesResolved {
 		return blocked, err
 	}

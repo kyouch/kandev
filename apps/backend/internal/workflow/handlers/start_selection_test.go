@@ -145,7 +145,7 @@ func TestWorkflowStartSelectionAccessFailures(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, before, after)
 	})
-	for _, mode := range []string{"read-only", "workspace-read-only", "invalid", "null"} {
+	for _, mode := range []string{"read-only", "workspace-read-only", "invalid", "invalid rework limit", "null"} {
 		t.Run(mode, func(t *testing.T) {
 			h, p, _ := setupHTTPSelection(t, "a")
 			rec := recordStepEvents(t, h.eventBus)
@@ -160,6 +160,8 @@ func TestWorkflowStartSelectionAccessFailures(t *testing.T) {
 				expected = http.StatusConflict
 			case "invalid":
 				body["wip_limit"] = -1
+			case "invalid rework limit":
+				body["rework_limit"] = -1
 			case "null":
 				body["complete_task_on_enter"] = nil
 			}

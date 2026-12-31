@@ -209,6 +209,7 @@ type StepDefinition struct {
 	DisableUnclassifiedFallback bool                                         `json:"disable_unclassified_fallback,omitempty" yaml:"disable_unclassified_fallback,omitempty"`
 	SessionTarget               *WorkflowSessionTarget                       `json:"session_target,omitempty" yaml:"session_target,omitempty"`
 	WIPLimit                    int                                          `json:"wip_limit,omitempty" yaml:"wip_limit,omitempty"`
+	ReworkLimit                 int                                          `json:"rework_limit,omitempty" yaml:"rework_limit,omitempty"`
 	PullFromStepID              string                                       `json:"pull_from_step_id,omitempty" yaml:"pull_from_step_id,omitempty"`
 	// StageType mirrors WorkflowStep.StageType for templates so the office
 	// default + coordination workflows can declare their step nature
@@ -244,7 +245,10 @@ type WorkflowStep struct {
 	DisableUnclassifiedFallback bool                                         `json:"disable_unclassified_fallback"`
 	SessionTarget               *WorkflowSessionTarget                       `json:"session_target,omitempty"`
 	WIPLimit                    int                                          `json:"wip_limit,omitempty"`
-	PullFromStepID              string                                       `json:"pull_from_step_id,omitempty"`
+	// ReworkLimit caps how often a task may return to this step without a
+	// person moving it. Zero is unlimited.
+	ReworkLimit    int    `json:"rework_limit,omitempty"`
+	PullFromStepID string `json:"pull_from_step_id,omitempty"`
 	// StageType is a Phase 2 (ADR-0004) statement of the step's nature
 	// ("work", "review", "approval", "custom", "hold"). The execution engine
 	// does not branch on it; the frontend reads it to choose presentation.

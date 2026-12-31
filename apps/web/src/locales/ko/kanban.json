@@ -134,5 +134,7 @@
   "bulkActions": "작업",
   "selectTasks": "작업 선택",
   "cancelTaskSelection": "선택 취소",
-  "graph": "그래프"
+  "graph": "그래프",
+  "reworkHold_one": "확인 대기 중: {{count}}번 되돌려짐",
+  "reworkHold_other": "확인 대기 중: {{count}}번 되돌려짐"
 }

@@ -558,6 +558,7 @@ func (r *Repository) ensureRunnerProjectionTables() error {
 		auto_advance_requires_signal INTEGER NOT NULL DEFAULT 0,
 			cancel_triggers_turn_complete INTEGER NOT NULL DEFAULT 0,
 			wip_limit INTEGER NOT NULL DEFAULT 0,
+			rework_limit INTEGER NOT NULL DEFAULT 0,
 			pull_from_step_id TEXT NOT NULL DEFAULT '',
 			complete_task_on_enter INTEGER NOT NULL DEFAULT 0,
 			completion_conditions TEXT,
@@ -595,6 +596,9 @@ func (r *Repository) initCoreSchema() error {
 		return err
 	}
 	if err := r.initWorkflowCompletionSchema(); err != nil {
+		return err
+	}
+	if err := r.initReworkSchema(); err != nil {
 		return err
 	}
 	return r.initCoreIndexes()

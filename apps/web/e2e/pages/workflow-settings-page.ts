@@ -13,6 +13,7 @@ export type StepOptionId =
   | "block-manual-moves"
   | "complete-task"
   | "task-limit"
+  | "rework-limit"
   | "pull-from"
   | "hide-command-panel"
   | "auto-archive"

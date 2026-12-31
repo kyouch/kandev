@@ -1488,6 +1488,23 @@ can choose any earlier step that starts its own conversation, including one that
 uses the default agent or agent rules. For example, let **Review** use a rule to
 pick another agent, then let **Fix** continue **In Progress**.
 
+### Limit how often a task comes back
+
+A review or test step can send a task back when its agent moves the task. To keep
+agents from passing it back and forth without you:
+
+1. Open the step that does the work again, for example **Build**.
+2. Select **Add option**, then **Limit returns**. It starts at 3.
+
+The first visit is free. After that, each return without you counts, from any step.
+When the limit is reached, the task stays where it is. Its card says **Waiting for
+you**, and the task page shows the last findings.
+
+- **Send back** returns the task with those findings.
+- Moving the card yourself, or sending a message that moves it, also works. Both
+  start the count again.
+- Until then no agent, workflow rule or queue moves the task.
+
 ### Queue and session limits
 
 Workflow WIP limits and the instance-wide session limit control different things:

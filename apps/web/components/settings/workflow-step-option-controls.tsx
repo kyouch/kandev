@@ -132,6 +132,16 @@ export function StepOptionControl(props: StepOptionControlProps) {
           onChange={(wip_limit) => onUpdate({ wip_limit })}
         />
       );
+    case "rework-limit":
+      return (
+        <CountInput
+          id={`${step.id}-rework-limit`}
+          value={step.rework_limit ?? 1}
+          label={t("workflows:stepOptionReworkLimit")}
+          disabled={readOnly}
+          onChange={(rework_limit) => onUpdate({ rework_limit })}
+        />
+      );
     case "pull-from":
       return (
         <div className={CONTROL_ROW_CLASS}>

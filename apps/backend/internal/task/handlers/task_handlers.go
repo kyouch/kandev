@@ -338,6 +338,8 @@ func (h *TaskHandlers) registerHTTP(router *gin.Engine) {
 	api.GET("/tasks/:id/workflow-completion", h.httpGetWorkflowCompletionRecovery)
 	api.POST("/tasks/:id/workflow-completion/retry", h.httpRetryWorkflowCompletion)
 	api.POST("/tasks/:id/workflow-completion/selection", h.httpSelectWorkflowCompletionLink)
+	api.GET("/tasks/:id/rework-hold", h.httpGetReworkHold)
+	api.POST("/tasks/:id/rework-hold/send-back", h.httpSendBackReworkHold)
 	api.GET("/tasks/:id/completion-gate/history", h.httpListTaskCompletionGateHistory)
 	api.PUT("/tasks/:id/completion-gate/criteria", h.httpSetTaskCompletionCriteria)
 	api.PUT("/tasks/:id/completion-gate/criteria/:criterion_id/evidence", h.httpVerifyTaskCompletionCriterion)

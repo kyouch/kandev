@@ -160,6 +160,9 @@ func TestWorkflowConditions(t *testing.T) {
 		if got.CompletionConditions != nil {
 			t.Fatalf("legacy step gained conditions during schema upgrade: %+v", got.CompletionConditions)
 		}
+		if got.ReworkLimit != 0 {
+			t.Fatalf("legacy step gained a rework limit during schema upgrade: %d", got.ReworkLimit)
+		}
 	})
 }
 

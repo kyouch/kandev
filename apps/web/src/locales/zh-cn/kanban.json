@@ -134,5 +134,7 @@
   "cancelTaskSelection": "取消选择",
   "bulkSelected_one": "已选择 {{count}} 个",
   "groupTasksIntoSectionsByWorkflowStep": "按工作流步骤、工作流、仓库、插件提供的值分组，或不分组。",
-  "graph": "关系图"
+  "graph": "关系图",
+  "reworkHold_one": "等待你处理：已退回 {{count}} 次",
+  "reworkHold_other": "等待你处理：已退回 {{count}} 次"
 }

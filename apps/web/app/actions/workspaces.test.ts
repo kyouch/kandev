@@ -138,6 +138,7 @@ describe("workflow step WIP fields", () => {
           position: 1,
           color: STEP_COLOR,
           wip_limit: 2,
+          rework_limit: 3,
           pull_from_step_id: "step-0",
           created_at: "",
           updated_at: "",
@@ -164,6 +165,7 @@ describe("workflow step WIP fields", () => {
               position: 1,
               color: STEP_COLOR,
               wip_limit: 2,
+              rework_limit: 3,
               pull_from_step_id: "step-0",
               created_at: "",
               updated_at: "",
@@ -177,6 +179,7 @@ describe("workflow step WIP fields", () => {
 
     expect(result.steps[0]).toMatchObject({
       wip_limit: 2,
+      rework_limit: 3,
       pull_from_step_id: "step-0",
     });
   });
@@ -188,6 +191,7 @@ describe("workflow step WIP fields", () => {
       position: 1,
       color: STEP_COLOR,
       wip_limit: 2,
+      rework_limit: 3,
       pull_from_step_id: "step-0",
     } as Parameters<typeof createWorkflowStepAction>[0]);
 
@@ -195,6 +199,7 @@ describe("workflow step WIP fields", () => {
     const [, init] = fetchMock.mock.calls[0];
     expect(JSON.parse(init.body as string)).toMatchObject({
       wip_limit: 2,
+      rework_limit: 3,
       pull_from_step_id: "step-0",
     });
   });
@@ -202,6 +207,7 @@ describe("workflow step WIP fields", () => {
   it("sends WIP fields when updating a workflow step", async () => {
     await updateWorkflowStepAction("step-1", {
       wip_limit: 3,
+      rework_limit: 4,
       pull_from_step_id: "",
     } as Parameters<typeof updateWorkflowStepAction>[1]);
 
@@ -209,6 +215,7 @@ describe("workflow step WIP fields", () => {
     const [, init] = fetchMock.mock.calls[0];
     expect(JSON.parse(init.body as string)).toMatchObject({
       wip_limit: 3,
+      rework_limit: 4,
       pull_from_step_id: "",
     });
   });

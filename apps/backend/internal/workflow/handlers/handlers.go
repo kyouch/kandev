@@ -269,6 +269,7 @@ func (h *Handlers) writeStepMutationError(c *gin.Context, err error) {
 
 func isStepValidationError(msg string) bool {
 	return strings.Contains(msg, "wip_limit must be non-negative") ||
+		strings.Contains(msg, "rework_limit must be non-negative") ||
 		strings.Contains(msg, "pull_from_step_id") ||
 		strings.Contains(msg, "same workflow") ||
 		strings.Contains(msg, "pull cycle")

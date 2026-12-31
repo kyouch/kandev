@@ -557,5 +557,9 @@
   "stepOptionAutoArchive": "Arquivar automaticamente",
   "stepOptionAutoArchiveDescription": "Arquiva as tarefas que ficam neste passo.",
   "stepOptionArchiveHours": "Horas até arquivar",
-  "stepOptionHoldDescription": "Identifica este passo como passo em espera. Não inicia, para nem move tarefas."
+  "stepOptionHoldDescription": "Identifica este passo como passo em espera. Não inicia, para nem move tarefas.",
+  "stepOptionReworkLimit": "Limitar devoluções",
+  "stepOptionReworkLimitDescription": "Após este número de devoluções sem si, a tarefa fica à sua espera.",
+  "stepCardReworkLimit_one": "à sua espera após {{count}} devolução",
+  "stepCardReworkLimit_other": "à sua espera após {{count}} devoluções"
 }

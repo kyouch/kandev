@@ -280,6 +280,7 @@ func TestWorkflowStepWIPFields_CreateUpdateAndGet(t *testing.T) {
 		Position:        1,
 		Color:           "#000000",
 		WIPLimit:        2,
+		ReworkLimit:     3,
 		PullFromStepID:  feeder.ID,
 		AllowManualMove: true,
 	}
@@ -294,11 +295,15 @@ func TestWorkflowStepWIPFields_CreateUpdateAndGet(t *testing.T) {
 	if retrieved.WIPLimit != 2 {
 		t.Fatalf("WIPLimit = %d, want 2", retrieved.WIPLimit)
 	}
+	if retrieved.ReworkLimit != 3 {
+		t.Fatalf("ReworkLimit = %d, want 3", retrieved.ReworkLimit)
+	}
 	if retrieved.PullFromStepID != feeder.ID {
 		t.Fatalf("PullFromStepID = %q, want %q", retrieved.PullFromStepID, feeder.ID)
 	}
 
 	retrieved.WIPLimit = 1
+	retrieved.ReworkLimit = 5
 	retrieved.PullFromStepID = ""
 	if err := repo.UpdateStep(ctx, retrieved); err != nil {
 		t.Fatalf("failed to update step: %v", err)
@@ -309,6 +314,9 @@ func TestWorkflowStepWIPFields_CreateUpdateAndGet(t *testing.T) {
 	}
 	if updated.WIPLimit != 1 {
 		t.Fatalf("updated WIPLimit = %d, want 1", updated.WIPLimit)
+	}
+	if updated.ReworkLimit != 5 {
+		t.Fatalf("updated ReworkLimit = %d, want 5", updated.ReworkLimit)
 	}
 	if updated.PullFromStepID != "" {
 		t.Fatalf("updated PullFromStepID = %q, want empty", updated.PullFromStepID)

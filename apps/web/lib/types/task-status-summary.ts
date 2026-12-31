@@ -104,6 +104,14 @@ export type TaskStatusSummaryWorkflowCompletion = {
   url?: string;
 };
 
+/** The task waits for a person: its next return would exceed the step's rework limit. */
+export type TaskStatusSummaryReworkHold = {
+  target_step_id: string;
+  target_step?: string;
+  rounds: number;
+  held_at: string;
+};
+
 export type TaskStatusSummary = {
   revision: number;
   updated_at: string;
@@ -125,6 +133,7 @@ export type TaskStatusSummary = {
   launch_queue?: TaskStatusSummaryLaunchQueue | null;
   completion_gate?: TaskStatusSummaryCompletionGate | null;
   workflow_completion?: TaskStatusSummaryWorkflowCompletion | null;
+  rework_hold?: TaskStatusSummaryReworkHold | null;
   /** Sorted IDs of sessions with an unread transcript-visible message. */
   unread_session_ids?: string[];
   /** A session parked on an exhausted provider limit, until it lifts. */

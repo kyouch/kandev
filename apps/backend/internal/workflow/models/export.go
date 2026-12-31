@@ -18,6 +18,7 @@ const (
 	ExportVersion                     = 2
 	ProfileOptionsExportVersion       = 3
 	CompletionConditionsExportVersion = 4
+	ReworkLimitExportVersion          = 6
 	ExportType                        = "kandev_workflow"
 )
 
@@ -156,6 +157,7 @@ type StepPortable struct {
 	CompleteTaskOnEnter          bool                                         `json:"complete_task_on_enter" yaml:"complete_task_on_enter"`
 	CompletionConditions         *CompletionConditions                        `json:"completion_conditions,omitempty" yaml:"completion_conditions,omitempty"`
 	WIPLimit                     int                                          `json:"wip_limit,omitempty" yaml:"wip_limit,omitempty"`
+	ReworkLimit                  int                                          `json:"rework_limit,omitempty" yaml:"rework_limit,omitempty"`
 	PullFromStepPosition         *int                                         `json:"pull_from_step_position,omitempty" yaml:"pull_from_step_position,omitempty"`
 	StageType                    StageType                                    `json:"stage_type,omitempty" yaml:"stage_type,omitempty"`
 	completionTaskOnEnterDecoded bool                                         `json:"-" yaml:"-"`
@@ -286,7 +288,10 @@ func BuildWorkflowExportWithError(workflows []*taskmodels.Workflow, stepsByWorkf
 				version = max(version, CompletionConditionsExportVersion)
 			}
 			if step != nil && step.HasOnEnterAction(OnEnterSelectAgentProfile) {
-				version = AgentRulesExportVersion
+				version = max(version, AgentRulesExportVersion)
+			}
+			if step != nil && step.ReworkLimit > 0 {
+				version = ReworkLimitExportVersion
 			}
 		}
 		workflow, err := buildWorkflowPortable(wf, steps, resolveProfile)
@@ -363,6 +368,7 @@ func buildWorkflowPortable(wf *taskmodels.Workflow, steps []*WorkflowStep, resol
 			CompleteTaskOnEnter:         s.CompleteTaskOnEnter,
 			CompletionConditions:        CloneCompletionConditions(s.CompletionConditions),
 			WIPLimit:                    s.WIPLimit,
+			ReworkLimit:                 s.ReworkLimit,
 			StageType:                   s.StageType,
 		}
 		if err := exportAgentRules(sp.Events, resolveProfile); err != nil {
@@ -409,8 +415,8 @@ func buildPortableSessionTarget(target *WorkflowSessionTarget, idToPos map[strin
 
 // Validate checks that the export data is well-formed.
 func (e *WorkflowExport) Validate() error {
-	if e.Version < LegacyExportVersion || e.Version > AgentRulesExportVersion {
-		return fmt.Errorf("unsupported export version: %d (expected 1, 2, 3, 4 or 5)", e.Version)
+	if e.Version < LegacyExportVersion || e.Version > ReworkLimitExportVersion {
+		return fmt.Errorf("unsupported export version: %d (expected 1, 2, 3, 4, 5 or 6)", e.Version)
 	}
 	if e.Type != ExportType {
 		return fmt.Errorf("unsupported export type: %q (expected %q)", e.Type, ExportType)
@@ -475,6 +481,9 @@ func (e *WorkflowExport) Validate() error {
 			}
 			if step.WIPLimit < 0 {
 				return fmt.Errorf("workflow %d step %d: wip_limit must be non-negative", i, j)
+			}
+			if err := validatePortableReworkLimit(step, e.Version); err != nil {
+				return fmt.Errorf("workflow %d step %d: %w", i, j, err)
 			}
 		}
 		if err := validateStepPositionRefs(wf.Steps, stepIDsByPosition); err != nil {

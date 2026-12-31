@@ -33,6 +33,7 @@ type BackendTemplateStep = {
   auto_advance_requires_signal?: boolean;
   cancel_triggers_turn_complete?: boolean;
   wip_limit?: number;
+  rework_limit?: number;
   pull_from_step_id?: string | null;
 };
 
@@ -70,6 +71,7 @@ export const normalizeWorkflowTemplate = (template: BackendWorkflowTemplate): Wo
     auto_advance_requires_signal: step.auto_advance_requires_signal,
     cancel_triggers_turn_complete: step.cancel_triggers_turn_complete,
     wip_limit: step.wip_limit,
+    rework_limit: step.rework_limit,
     pull_from_step_id: step.pull_from_step_id ?? null,
   }));
   return {
@@ -153,6 +155,7 @@ export async function createWorkflowStep(
     disable_unclassified_fallback?: boolean;
     completion_conditions?: StepDefinition["completion_conditions"];
     wip_limit?: number;
+    rework_limit?: number;
     pull_from_step_id?: string | null;
   },
   options?: ApiRequestOptions,

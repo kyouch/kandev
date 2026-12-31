@@ -2585,7 +2585,7 @@ func (s *Service) applyQueuedTurnStartAfterClaim(
 	if err != nil || !s.queuedSessionMatchesIdentity(session, identity) {
 		return nil
 	}
-	workflowCtx := withWorkflowProfileSwitchGuardHeld(ctx, session.ID, "")
+	workflowCtx := withWorkflowProfileSwitchGuardHeld(withQueuedMessageAuthor(ctx, queuedMsg), session.ID, "")
 	capture := &workflowTurnStartCapture{}
 	workflowCtx = withWorkflowTurnStartCapture(workflowCtx, capture)
 	transitionRequeue, beforeTransition := s.newQueuedTurnStartTransitionRequeue(

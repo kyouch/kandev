@@ -21,6 +21,7 @@ var ssoCandidateFeatureTables = map[string]bool{
 	"ssh_workspace_removals":              true,
 	"task_closure_events":                 true,
 	"task_deleted_session_intervals":      true,
+	"task_step_rework":                    true,
 	"task_turn_pauses":                    true,
 	"task_workflow_completion_operations": true,
 	"task_workflow_completions":           true,
@@ -51,6 +52,7 @@ var ssoCandidateFeatureColumns = map[string]map[string]ssoColumnExpectation{
 	},
 	"workflow_steps": {
 		"completion_conditions": {Type: "text", Nullable: true},
+		"rework_limit":          {Type: "integer", Default: "0", HasDefault: true},
 	},
 	"task_message_send_operations": {
 		"requested_workflow_message": {Type: "text", Nullable: false, Default: "''", HasDefault: true},

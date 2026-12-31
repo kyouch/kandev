@@ -575,6 +575,9 @@ func (r *Repository) runMigrations(ctx context.Context) error {
 	if err := r.migrate.Apply("workflow_steps.wip_limit", `ALTER TABLE workflow_steps ADD COLUMN wip_limit INTEGER NOT NULL DEFAULT 0`); err != nil {
 		return fmt.Errorf("migrate workflow_steps.wip_limit: %w", err)
 	}
+	if err := r.migrate.Apply("workflow_steps.rework_limit", `ALTER TABLE workflow_steps ADD COLUMN rework_limit INTEGER NOT NULL DEFAULT 0`); err != nil {
+		return fmt.Errorf("migrate workflow_steps.rework_limit: %w", err)
+	}
 	if err := r.migrate.Apply("workflow_steps.pull_from_step_id", `ALTER TABLE workflow_steps ADD COLUMN pull_from_step_id TEXT NOT NULL DEFAULT ''`); err != nil {
 		return fmt.Errorf("migrate workflow_steps.pull_from_step_id: %w", err)
 	}

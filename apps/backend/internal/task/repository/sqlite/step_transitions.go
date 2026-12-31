@@ -229,6 +229,11 @@ func (r *Repository) recordStepTransition(ctx context.Context, tx stepTransition
 	if in.fromWorkflowStepID == "" && in.toWorkflowStepID == "" {
 		return 0, nil
 	}
+	if in.fromWorkflowStepID != "" {
+		if err := r.admitReworkMoveTx(ctx, tx, in.taskID, in.toWorkflowStepID); err != nil {
+			return 0, err
+		}
+	}
 
 	occurredAt := in.occurredAt
 	if occurredAt.IsZero() {

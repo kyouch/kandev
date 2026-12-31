@@ -570,5 +570,10 @@
   "stepOptionArchiveHours": "Heures avant l’archivage",
   "stepOptionHoldDescription": "Marque cette étape comme étape d’attente. Elle ne lance, n’arrête ni ne déplace aucune tâche.",
   "stepCardAgentRules_many": "{{count}} règles d’agent",
-  "stepCardOverrides_many": "{{count}} réglages d’agent"
+  "stepCardOverrides_many": "{{count}} réglages d’agent",
+  "stepOptionReworkLimit": "Limiter les retours",
+  "stepOptionReworkLimitDescription": "Après ce nombre de retours sans vous, la tâche vous attend.",
+  "stepCardReworkLimit_one": "vous attend après {{count}} retour",
+  "stepCardReworkLimit_other": "vous attend après {{count}} retours",
+  "stepCardReworkLimit_many": "vous attend après {{count}} retours"
 }

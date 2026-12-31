@@ -134,5 +134,7 @@
   "selectTasks": "Select tasks",
   "cancelTaskSelection": "Cancel selection",
   "groupTasksIntoSectionsByWorkflowStep": "Group tasks into sections by workflow step, workflow, repository, plugin-provided values, or none.",
-  "graph": "Graph"
+  "graph": "Graph",
+  "reworkHold_one": "Waiting for you: sent back {{count}} time",
+  "reworkHold_other": "Waiting for you: sent back {{count}} times"
 }

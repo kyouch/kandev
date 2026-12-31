@@ -134,5 +134,7 @@
   "selectTasks": "タスクを選択",
   "cancelTaskSelection": "選択をキャンセル",
   "groupTasksIntoSectionsByWorkflowStep": "タスクをワークフローのステップ、ワークフロー、リポジトリ、プラグインが提供する値でセクションにまとめるか、グループ化しない設定を選びます。",
-  "graph": "グラフ"
+  "graph": "グラフ",
+  "reworkHold_one": "あなたの対応待ち: 差し戻し {{count}} 回",
+  "reworkHold_other": "あなたの対応待ち: 差し戻し {{count}} 回"
 }

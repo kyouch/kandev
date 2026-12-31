@@ -134,5 +134,7 @@
   "selectTasks": "Śēĺēćţ ţàśķś",
   "cancelTaskSelection": "Ćàńćēĺ śēĺēćţĩōń",
   "groupTasksIntoSectionsByWorkflowStep": "Ĝŕōũƥ ţàśķś ĩńţō śēćţĩōńś ƀŷ ŵōŕķƒĺōŵ śţēƥ, ŵōŕķƒĺōŵ, ŕēƥōśĩţōŕŷ, ƥĺũĝĩń-ƥŕōvĩďēď vàĺũēś, ōŕ ńōńē.",
-  "graph": "Ĝŕàƥĥ"
+  "graph": "Ĝŕàƥĥ",
+  "reworkHold_one": "Ŵàĩţĩńĝ ƒōŕ ŷōũ: śēńţ ƀàćķ {{count}} ţĩḿē",
+  "reworkHold_other": "Ŵàĩţĩńĝ ƒōŕ ŷōũ: śēńţ ƀàćķ {{count}} ţĩḿēś"
 }

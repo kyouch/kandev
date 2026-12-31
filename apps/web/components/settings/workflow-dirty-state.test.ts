@@ -66,6 +66,7 @@ describe("workflow dirty state", () => {
   it("marks new and changed steps dirty", () => {
     expect(isWorkflowStepDirty(step, undefined)).toBe(true);
     expect(isWorkflowStepDirty({ ...step, name: "Doing" }, step)).toBe(true);
+    expect(isWorkflowStepDirty({ ...step, rework_limit: 3 }, step)).toBe(true);
     expect(isWorkflowStepDirty(step, step)).toBe(false);
   });
 

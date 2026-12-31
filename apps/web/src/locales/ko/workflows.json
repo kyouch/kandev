@@ -557,5 +557,9 @@
   "stepOptionAutoArchive": "자동으로 아카이브",
   "stepOptionAutoArchiveDescription": "이 단계에 머무는 작업을 아카이브합니다.",
   "stepOptionArchiveHours": "아카이브까지의 시간",
-  "stepOptionHoldDescription": "이 단계를 보류 단계로 표시합니다. 작업을 시작, 중지 또는 이동하지 않습니다."
+  "stepOptionHoldDescription": "이 단계를 보류 단계로 표시합니다. 작업을 시작, 중지 또는 이동하지 않습니다.",
+  "stepOptionReworkLimit": "되돌리기 한도",
+  "stepOptionReworkLimitDescription": "사용자 없이 이 횟수만큼 되돌아오면 작업이 사용자를 기다립니다.",
+  "stepCardReworkLimit_one": "{{count}}번 되돌아오면 사용자 대기",
+  "stepCardReworkLimit_other": "{{count}}번 되돌아오면 사용자 대기"
 }

@@ -10,11 +10,18 @@ import (
 	"go.uber.org/zap"
 )
 
+// recordCompletionGateRefusal settles a turn whose move was refused by the
+// task's completion criteria or a rework limit.
 func (s *Service) recordCompletionGateRefusal(ctx context.Context, taskID, fromStepID, sessionID string, err error) {
-	if !errors.Is(err, repoerrors.ErrTaskCompletionGateBlocked) {
+	reason := models.StepCompletionReasonTransitionRefused
+	switch {
+	case errors.Is(err, repoerrors.ErrTaskCompletionGateBlocked):
+	case wfmodels.IsReworkRefusal(err):
+		reason = models.StepCompletionReasonReworkHold
+	default:
 		return
 	}
-	s.markStepCompletionBlocked(ctx, taskID, fromStepID, sessionID, models.StepCompletionReasonTransitionRefused)
+	s.markStepCompletionBlocked(ctx, taskID, fromStepID, sessionID, reason)
 
 	// A refused move has no committed transition to settle its delivery.
 	// Record the no-op against the original turn and source policy.

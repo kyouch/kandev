@@ -19,6 +19,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/kandev/kandev/internal/common/logger"
+	"github.com/kandev/kandev/internal/steptelemetry"
 	"github.com/kandev/kandev/internal/task/models"
 	"github.com/kandev/kandev/internal/task/service"
 	v1 "github.com/kandev/kandev/pkg/api/v1"
@@ -178,6 +179,7 @@ type firstTurnCaptureOrchestrator struct {
 	turnStartResult   orchestrator.ProcessOnTurnStartResult
 	mu                sync.Mutex
 	turnStartCalls    int
+	turnStartByPerson bool
 	queuedPromptCall  *queuedPromptCall
 	queuedPromptCalls []queuedPromptCall
 	queuedNotified    bool
@@ -213,9 +215,10 @@ func (o *firstTurnCaptureOrchestrator) StartCreatedSession(
 	return nil
 }
 
-func (o *firstTurnCaptureOrchestrator) ProcessOnTurnStart(context.Context, string, string) (orchestrator.ProcessOnTurnStartResult, error) {
+func (o *firstTurnCaptureOrchestrator) ProcessOnTurnStart(ctx context.Context, _, _ string) (orchestrator.ProcessOnTurnStartResult, error) {
 	o.mu.Lock()
 	o.turnStartCalls++
+	o.turnStartByPerson = steptelemetry.MovedByPerson(ctx)
 	o.mu.Unlock()
 	return o.turnStartResult, nil
 }
@@ -819,6 +822,7 @@ func TestWSAddMessage_QueuesPromptWhenOnTurnStartQueuesTask(t *testing.T) {
 	assert.Equal(t, "wait for admission", orch.queuedPromptCall.prompt)
 	assert.True(t, orch.queuedPromptCall.userMessageRecorded)
 	assert.Len(t, repo.messages, 1, "the initiating user message is persisted once")
+	assert.True(t, orch.turnStartByPerson, "a step move caused by this message is the person's decision")
 }
 
 func TestWSAddMessage_AtomicallyQueuesPlanCommentsWhenOnTurnStartQueuesTask(t *testing.T) {

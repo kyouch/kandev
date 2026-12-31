@@ -27,6 +27,8 @@ function movingDetails(step: WorkflowStep, steps: WorkflowStep[], t: TFunction):
       step.cancel_triggers_turn_complete &&
       t("workflows:stepCardContinuesAfterCancel"),
     step.allow_manual_move === false && t("workflows:stepCardNoManualMoves"),
+    (step.rework_limit ?? 0) > 0 &&
+      t("workflows:stepCardReworkLimit", { count: step.rework_limit }),
   ];
 }
 

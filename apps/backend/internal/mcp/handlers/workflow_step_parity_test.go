@@ -157,6 +157,7 @@ func TestWorkflowStepCreateEventParityAcrossSurfaces(t *testing.T) {
 		"auto_advance_requires_signal":  true,
 		"cancel_triggers_turn_complete": true,
 		"wip_limit":                     4,
+		"rework_limit":                  3,
 	}
 
 	mcpPayload := map[string]interface{}{"position": 0}
@@ -195,7 +196,7 @@ func TestWorkflowStepUpdateEventParityAcrossSurfaces(t *testing.T) {
 
 	recorded := recordParityStepEvents(t, eventBus)
 
-	update := map[string]interface{}{"name": "Triage", "wip_limit": 7, "prompt": "triage it"}
+	update := map[string]interface{}{"name": "Triage", "wip_limit": 7, "rework_limit": 2, "prompt": "triage it"}
 	mcpUpdate := map[string]interface{}{"step_id": step.ID}
 	for key, value := range update {
 		mcpUpdate[key] = value
@@ -215,6 +216,7 @@ func TestWorkflowStepUpdateEventParityAcrossSurfaces(t *testing.T) {
 	require.Equal(t, "workflow-handlers", httpEvent.source)
 	// Same step, same edit through both surfaces: only the write timestamp may differ.
 	assertStepPayloadsEquivalent(t, mcpEvent.step, httpEvent.step, "updated_at")
+	require.Equal(t, 2, mcpEvent.step["rework_limit"])
 }
 
 func TestWorkflowStepDeleteEventParityAcrossSurfaces(t *testing.T) {

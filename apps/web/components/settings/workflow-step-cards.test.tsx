@@ -17,6 +17,7 @@ const STEPS = [
     name: "Work",
     is_start_step: true,
     wip_limit: 3,
+    rework_limit: 2,
     events: {
       on_enter: [
         auto,
@@ -65,7 +66,7 @@ it("describes each step's agent and settings without opening it", () => {
   const { cards, connectors } = renderCards(false);
   expect(cards).toEqual([
     "BacklogNo agent",
-    "WorkStartDefault agent, automatic1 agent rule, limit 3",
+    "WorkStartDefault agent, automatic1 agent rule, waits for you after 2 returns, limit 3",
     "ReviewClaude • ReviewAutomatic",
     "FixContinues Work",
     "DoneNo agentCompletes the task",

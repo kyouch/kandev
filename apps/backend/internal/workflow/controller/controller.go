@@ -151,6 +151,7 @@ type CreateStepRequest struct {
 	DisableUnclassifiedFallback *bool                        `json:"disable_unclassified_fallback,omitempty"`
 	SessionTarget               SessionTargetPatch           `json:"session_target,omitempty"`
 	WIPLimit                    *int                         `json:"wip_limit,omitempty"`
+	ReworkLimit                 *int                         `json:"rework_limit,omitempty"`
 	PullFromStepID              *string                      `json:"pull_from_step_id,omitempty"`
 }
 
@@ -245,6 +246,9 @@ func (c *Controller) CreateStep(ctx context.Context, req CreateStepRequest) (*Ge
 		}
 		step.WIPLimit = *req.WIPLimit
 	}
+	if err := applyReworkLimit(step, req.ReworkLimit); err != nil {
+		return nil, err
+	}
 	if req.PullFromStepID != nil {
 		step.PullFromStepID = strings.TrimSpace(*req.PullFromStepID)
 	}
@@ -304,6 +308,7 @@ type UpdateStepRequest struct {
 	DisableUnclassifiedFallback *bool                        `json:"disable_unclassified_fallback,omitempty"`
 	SessionTarget               SessionTargetPatch           `json:"session_target,omitempty"`
 	WIPLimit                    *int                         `json:"wip_limit,omitempty"`
+	ReworkLimit                 *int                         `json:"rework_limit,omitempty"`
 	PullFromStepID              *string                      `json:"pull_from_step_id,omitempty"`
 }
 
@@ -432,6 +437,17 @@ func applyStepDisplayUpdate(step *models.WorkflowStep, req UpdateStepRequest) {
 	}
 }
 
+func applyReworkLimit(step *models.WorkflowStep, limit *int) error {
+	if limit == nil {
+		return nil
+	}
+	if err := models.ValidateReworkLimit(*limit); err != nil {
+		return err
+	}
+	step.ReworkLimit = *limit
+	return nil
+}
+
 func applyStepExecutionUpdate(step *models.WorkflowStep, req UpdateStepRequest) error {
 	if req.AgentProfileID != nil {
 		step.AgentProfileID = strings.TrimSpace(*req.AgentProfileID)
@@ -471,6 +487,9 @@ func applyStepExecutionUpdate(step *models.WorkflowStep, req UpdateStepRequest) 
 			return fmt.Errorf("wip_limit must be non-negative")
 		}
 		step.WIPLimit = *req.WIPLimit
+	}
+	if err := applyReworkLimit(step, req.ReworkLimit); err != nil {
+		return err
 	}
 	if req.PullFromStepID != nil {
 		step.PullFromStepID = strings.TrimSpace(*req.PullFromStepID)

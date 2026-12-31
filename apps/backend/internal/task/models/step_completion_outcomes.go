@@ -49,6 +49,7 @@ const (
 	StepCompletionReasonSupersededByLaterSource = "superseded_by_later_source"
 	StepCompletionReasonDestinationUnavailable  = "destination_unavailable"
 	StepCompletionReasonTransitionRefused       = "transition_refused"
+	StepCompletionReasonReworkHold              = "rework_hold"
 	StepCompletionReasonStepNotSignalGated      = "step_not_signal_gated"
 	StepCompletionReasonNoAutomaticMove         = "no_automatic_move"
 	StepCompletionReasonReviewRequired          = "review_disposition_required"

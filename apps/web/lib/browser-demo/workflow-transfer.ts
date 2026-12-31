@@ -12,6 +12,7 @@ export type PortableStep = {
   auto_archive_after_hours?: number;
   auto_advance_requires_signal?: boolean;
   wip_limit?: number;
+  rework_limit?: number;
   pull_from_step_position?: number;
 };
 
@@ -56,6 +57,7 @@ function appendPortableStep(
     lines.push(`        auto_archive_after_hours: ${step.auto_archive_after_hours}`);
   }
   if (step.wip_limit) lines.push(`        wip_limit: ${step.wip_limit}`);
+  if (step.rework_limit) lines.push(`        rework_limit: ${step.rework_limit}`);
   const pullPosition = step.pull_from_step_id
     ? positionById.get(step.pull_from_step_id)
     : undefined;
@@ -141,6 +143,7 @@ function validPortableStep(value: unknown): value is PortableStep {
     "position",
     "auto_archive_after_hours",
     "wip_limit",
+    "rework_limit",
     "pull_from_step_position",
   ]) {
     if (

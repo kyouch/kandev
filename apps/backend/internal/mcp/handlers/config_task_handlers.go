@@ -315,6 +315,10 @@ func (h *Handlers) deferMoveTask(
 		}
 	}
 
+	if response, err := h.refuseReworkReturn(ctx, msg, req, sourceStepID); response != nil || err != nil {
+		return response, err
+	}
+
 	// The one-shot options travel on the PendingMove and are applied when the
 	// target step is entered at turn-end (appended to an auto-start prompt or
 	// queued once for an existing session). No hand-off message is pre-queued
@@ -352,6 +356,30 @@ func (h *Handlers) deferMoveTask(
 		EntryOptions: req.EntryOptions,
 		Disposition:  moveDispositionDeferred,
 	})
+}
+
+// refuseReworkReturn answers the calling agent at once when a deferred move
+// would exceed the target step's rework limit, instead of failing it unseen at
+// turn end.
+func (h *Handlers) refuseReworkReturn(
+	ctx context.Context, msg *ws.Message, req moveTaskRequest, sourceStepID string,
+) (*ws.Message, error) {
+	if h.taskSvc == nil || sourceStepID == "" {
+		return nil, nil
+	}
+	refused := models.ReworkReturn{TaskID: req.TaskID, FromStepID: sourceStepID, TargetStepID: req.WorkflowStepID}
+	if req.EntryOptions != nil {
+		refused.Findings = req.EntryOptions.Instructions
+	}
+	err := h.taskSvc.RefuseReworkReturn(ctx, refused)
+	if err == nil {
+		return nil, nil
+	}
+	if !wfmodels.IsReworkRefusal(err) {
+		h.logger.Error("move_task: failed to check the rework limit",
+			zap.String("task_id", req.TaskID), zap.String("workflow_step_id", req.WorkflowStepID), zap.Error(err))
+	}
+	return ws.NewError(msg.ID, msg.Action, classifyMoveTaskError(err), moveTaskErrorMessage(err), nil)
 }
 
 // moveChange classifies a move as a workflow step change or position-only based
@@ -433,7 +461,7 @@ func classifyMoveTaskError(err error) string {
 	if err == nil {
 		return ws.ErrorCodeInternalError
 	}
-	if errors.Is(err, workflowmove.ErrMoveConflict) ||
+	if wfmodels.IsReworkRefusal(err) || errors.Is(err, workflowmove.ErrMoveConflict) ||
 		errors.Is(err, workflowmove.ErrPendingMoveActiveSession) ||
 		errors.Is(err, workflowmove.ErrPermanentPendingMoveMismatch) {
 		return ws.ErrorCodeConflict
@@ -491,6 +519,9 @@ func moveTaskErrorReason(err error) (reason string, known bool) {
 	if err == nil {
 		return "", false
 	}
+	if wfmodels.IsReworkRefusal(err) {
+		return reworkRefusalMessage(err), true
+	}
 	for _, sentinel := range []error{
 		workflowmove.ErrMoveConflict,
 		workflowmove.ErrPendingMoveActiveSession,
@@ -520,6 +551,17 @@ func moveTaskErrorReason(err error) (reason string, known bool) {
 	default:
 		return "", false
 	}
+}
+
+// reworkRefusalMessage tells the agent why the task stays and what not to try.
+func reworkRefusalMessage(err error) string {
+	const next = " The task stays in its current step and waits for a person. " +
+		"End this turn. Do not signal step completion or move the task elsewhere."
+	var limit *wfmodels.ReworkLimitError
+	if errors.As(err, &limit) {
+		return fmt.Sprintf("the target step's rework limit of %d is reached. Your findings are saved for the person who decides.", limit.Limit) + next
+	}
+	return "the task is on hold after a rework limit was reached." + next
 }
 
 // synthesizeMovedTaskDTO returns a task DTO with the post-move step/workflow

@@ -416,6 +416,13 @@ func provideGateway(
 				}
 				return statussummary.WorkflowCompletionSummaryFromWait(wait), nil
 			},
+			LoadReworkHold: func(ctx context.Context, taskID string) (*statussummary.ReworkHoldSummary, error) {
+				hold, err := taskRepo.GetReworkHold(ctx, taskID)
+				if err != nil {
+					return nil, err
+				}
+				return statussummary.ReworkHoldSummaryFromHold(hold), nil
+			},
 			LoadQuotaWait: func(ctx context.Context, taskID string) (*statussummary.QuotaWaitSummary, error) {
 				return loadTaskQuotaWait(ctx, taskRepo, taskID)
 			},

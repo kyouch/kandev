@@ -134,5 +134,7 @@
   "selectTasks": "Selecionar tarefas",
   "cancelTaskSelection": "Cancelar seleção",
   "groupTasksIntoSectionsByWorkflowStep": "Agrupar as tarefas em secções por etapa do fluxo de trabalho, fluxo de trabalho, repositório, valores de plugin ou não agrupar.",
-  "graph": "Grafo"
+  "graph": "Grafo",
+  "reworkHold_one": "À sua espera: devolvida {{count}} vez",
+  "reworkHold_other": "À sua espera: devolvida {{count}} vezes"
 }

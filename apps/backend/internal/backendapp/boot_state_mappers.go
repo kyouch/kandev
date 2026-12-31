@@ -202,6 +202,7 @@ func mapKanbanStepState(step taskdto.WorkflowStepDTO) map[string]any {
 		"session_target":               step.SessionTarget,
 		"stage_type":                   nullString(step.StageType),
 		"wip_limit":                    step.WIPLimit,
+		"rework_limit":                 step.ReworkLimit,
 		"pull_from_step_id":            nullString(step.PullFromStepID),
 		"order_revision":               step.OrderRevision,
 		"completion_conditions":        step.CompletionConditions,

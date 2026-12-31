@@ -308,6 +308,13 @@ type WorkflowCompletionRepository interface {
 	RequestWorkflowCompletion(ctx context.Context, request models.WorkflowCompletionRequest) (*models.WorkflowCompletionRequestResult, error)
 }
 
+// ReworkHoldRepository keeps tasks that wait for a person after a workflow
+// step's rework limit was reached.
+type ReworkHoldRepository interface {
+	HoldTaskForRework(ctx context.Context, refused models.ReworkReturn) error
+	GetReworkHold(ctx context.Context, taskID string) (*models.ReworkHold, error)
+}
+
 // TaskCompletionGateSummaryReader batches compact gate observations for
 // navigation and status-summary repair. It does not return criterion text or
 // audit history.

@@ -994,6 +994,7 @@
       "task_session_detail_packs",
       "task_session_launch_environments",
       "task_session_notices",
+      "task_step_rework",
       "task_turn_pauses",
       "task_workflow_session_bindings",
       "turn_change_content_leases",
