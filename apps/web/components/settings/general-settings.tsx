@@ -262,7 +262,7 @@ function useAppearanceSaveContributor({
 }: AppearanceSaveProps) {
   const setUserSettings = useAppStore((state) => state.setUserSettings);
   const storeApi = useAppStoreApi();
-  const { previewTheme, commitTheme, restoreTheme, captureThemeSaveGuard } = useTheme();
+  const { assertThemeReady, restoreTheme, captureThemeSaveGuard } = useTheme();
   const previewMenuMode = useAppStore((state) => state.previewSettingsMenuMode);
   const commitMenuMode = useAppStore((state) => state.commitSettingsMenuMode);
   const restoreMenuMode = useAppStore((state) => state.restoreSettingsMenuMode);
@@ -285,19 +285,14 @@ function useAppearanceSaveContributor({
     isDirty: revision !== appearanceRevision(saved),
     save: async () => {
       const submitted = draft;
-      const canCommitTheme = submitted.theme !== saved.theme ? captureThemeSaveGuard() : null;
+      if (submitted.theme !== saved.theme) assertThemeReady(submitted.theme);
+      const isThemeCurrent = captureThemeSaveGuard();
       const patch = buildAppearanceUserSettingsPatch(submitted, saved);
       const settingsAtSubmit = storeApi.getState().userSettings;
       const editedDuringSave = new Set<keyof AppearanceState>();
       editedDuringSaveRef.current = editedDuringSave;
       try {
         const response = Object.keys(patch).length > 0 ? await updateUserSettings(patch) : null;
-        let confirmedTheme = savedRef.current.theme;
-        if (canCommitTheme?.()) {
-          commitTheme(submitted.theme);
-          confirmedTheme = submitted.theme;
-          if (draftRef.current.theme !== submitted.theme) previewTheme(draftRef.current.theme);
-        }
         commitMenuMode(submitted.settingsMenuMode);
         commitRichOutputAnimations(submitted.richOutputAnimationsEnabled);
         commitChatAnimations(submitted.chatAnimationsEnabled);
@@ -324,7 +319,7 @@ function useAppearanceSaveContributor({
             ? mapUserSettingsResponse(response, latestUserSettings)
             : latestUserSettings;
         const confirmed = createAppearanceSavedState(
-          confirmedTheme,
+          isThemeCurrent() ? submitted.theme : savedRef.current.theme,
           submitted.settingsMenuMode,
           submitted.richOutputAnimationsEnabled,
           nextUserSettings,

@@ -603,6 +603,7 @@ func storageMaintenanceDomain() DomainDescriptor {
 func userSettingsDomain() DomainDescriptor {
 	values := []string{
 		"workspace_id", "workspace", "string", "kanban_view_mode", "kanban view mode", "string", "startup_page", "startup page", "string",
+		"theme", "color theme", "string", "locale", "display language", "string", "browser_import", "one-time browser value import", "object",
 		"workflow_filter_id", "workflow filter", "string", "workflow_filter_ids", "workflow selection", "array", "repository_ids", "repository selection", "array", "tasks_list_sort", "task sort", "string",
 		"tasks_list_group", "task grouping", "string", "tasks_list_show_details", "task details", "boolean", "initial_setup_complete", "setup complete", "boolean",
 		"preferred_shell", "preferred shell", "string", "default_editor_id", "default editor", "string", "enable_preview_on_click", "preview on click", "boolean",
@@ -642,6 +643,19 @@ func userSettingsDomain() DomainDescriptor {
 			field.Schema = map[string]any{"type": "object"}
 		}
 		switch values[index] {
+		case "theme":
+			field.SettingsHref = "/settings/preferences/appearance"
+			field.DefaultBehavior = "system"
+			field.ChangeTiming = "immediate"
+		case "locale":
+			field.SettingsHref = "/settings/preferences/appearance"
+			field.DefaultBehavior = "negotiated from the browser"
+			field.ChangeTiming = "immediate"
+		case "browser_import":
+			field.Schema = map[string]any{"type": "object", "additionalProperties": false, "properties": map[string]any{
+				"theme":  map[string]any{"type": "string"},
+				"locale": map[string]any{"type": "string"},
+			}}
 		case "markdown_preview_width":
 			field.SettingsHref = "/settings/preferences/terminal-editors#setting-markdown-preview-width"
 			field.DefaultBehavior = "compact"

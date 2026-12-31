@@ -13,7 +13,7 @@ Themes can color the application, editors, diffs, highlighted code and terminals
    **Search tasks** > **Commands**.
 2. Select **Change theme**. Type a theme or package name to filter the list.
 3. Select **System**, **Light**, **Dark** or an installed theme. Kandev saves
-   your choice in this browser.
+   your choice and shows it on all your devices.
 
 The checkmark shows the saved theme. Press **Esc** or select **Back** to
 leave the list without changing it.
@@ -21,6 +21,18 @@ leave the list without changing it.
 To preview a theme first, go to **Settings > Preferences > Appearance > Color Theme**.
 Select **Save changes** to keep the preview or **Reset** to discard your edits.
 Finish the preview before you use **Change theme**.
+
+## Use the same look on every device
+
+Kandev saves your theme and your language for you, not for one browser. Other
+devices show them when you open Kandev there. A browser that is already open
+follows a change at once. **System** uses the light or dark mode of each device.
+
+To change the language, go to **Settings > Preferences > Appearance > Language**.
+
+Earlier versions kept both choices in each browser. The first browser you open
+after the update passes its choices on, unless you already saved new ones. Other
+browsers then show the saved choices.
 
 ## Import a theme
 
@@ -35,7 +47,7 @@ as unsupported in the compatibility report.
 Choose **Review theme** to inspect variants, samples and compatibility findings,
 then **Install themes**. Installation does not change anyone's selected theme.
 Use **Change theme** to select a variant. All signed-in users can choose
-installed themes. Each browser keeps its own selection.
+installed themes. Each user keeps their own selection.
 
 A review expires after ten minutes. Review again if it expires or the installed
 package changes before confirmation. Retrying a successful confirmation does not

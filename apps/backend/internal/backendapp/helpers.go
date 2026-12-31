@@ -1665,6 +1665,7 @@ func bootPayload(
 	if p.systemSvc != nil && p.systemSvc.Info != nil {
 		runtime.BootID = p.systemSvc.Info.Info().BootID
 	}
+	runtime.Locale = userLocale(initialState, runtime.Locale)
 	payload := webapp.NewBootPayload(
 		route,
 		runtime,
@@ -1683,6 +1684,16 @@ func bootPayload(
 		payload.Version = 1
 	}
 	return payload
+}
+
+// userLocale returns the language saved in the user settings of a boot state.
+// The browser's own language applies before sign-in and until one is saved.
+func userLocale(initialState map[string]any, browserLocale string) string {
+	settings, _ := initialState["userSettings"].(map[string]any)
+	if locale, ok := settings["locale"].(string); ok && i18n.Supported(locale) {
+		return locale
+	}
+	return browserLocale
 }
 
 func canLoadTaskDetailFallback(req *http.Request, authSvc *auth.Service) bool {

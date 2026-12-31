@@ -94,7 +94,7 @@ export default defineConfig({
       name: "theme-bootstrap",
       transformIndexHtml() {
         return [
-          { tag: "script", children: `(${bootstrapTheme.toString()})()`, injectTo: "head-prepend" },
+          { tag: "script", children: `(${bootstrapTheme.toString()})()`, injectTo: "body-prepend" },
         ];
       },
     },

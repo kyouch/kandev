@@ -169,12 +169,12 @@ test.describe("i18n language switcher", () => {
         "Pseudo locale active: every catalog message renders accented, so any plain-ASCII text left on screen is a string that was never externalized",
     });
 
-    // The kandev_locale cookie is the source of truth, so the Go shell serves
-    // lang="pseudo" on the very next request — no flash of English.
+    // The saved language reaches the Go shell, so it serves lang="pseudo" on the
+    // very next request — no flash of English.
     await testPage.reload();
     await expect(testPage.locator("html")).toHaveAttribute("lang", "pseudo", { timeout: 10_000 });
 
-    // Switch back so the persisted cookie does not leak into later tests.
+    // Switching back from an accented page works too.
     const selectAfter = testPage.getByLabel(/Display language|Ďĩśƥĺàŷ ĺàńĝũàĝē/);
     await selectAfter.click();
     await testPage

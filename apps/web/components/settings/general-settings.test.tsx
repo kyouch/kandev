@@ -17,7 +17,6 @@ const SAVED_REVISION = 3;
 const themeMocks = vi.hoisted(() => ({
   savedTheme: "system",
   previewTheme: vi.fn(),
-  commitTheme: vi.fn(),
   restoreTheme: vi.fn(),
 }));
 const storeMocks = vi.hoisted(() => ({
@@ -64,9 +63,9 @@ vi.mock("@/components/theme/app-theme", () => ({
     themeInventory: { boot_id: "test", revision: 0, themes: [] },
     themeError: null,
     refreshThemes: vi.fn(),
-    setTheme: themeMocks.commitTheme,
+    setTheme: vi.fn(),
     previewTheme: themeMocks.previewTheme,
-    commitTheme: themeMocks.commitTheme,
+    assertThemeReady: vi.fn(),
     captureThemeSaveGuard: () => {
       const saved = themeMocks.savedTheme;
       return () => saved === themeMocks.savedTheme;
@@ -240,7 +239,12 @@ async function verifyNewerSaveResponseWinsOverOlderLiveUpdate(includeTheme: bool
 
   fireEvent.click(screen.getByRole("switch", { name: SHOW_STATUS_BAR_LABEL }));
   fireEvent.click(await screen.findByRole("button", { name: SAVE_CHANGES_LABEL }));
-  await waitFor(() => expect(apiMocks.updateUserSettings).toHaveBeenCalledOnce());
+  await waitFor(() =>
+    expect(apiMocks.updateUserSettings).toHaveBeenCalledExactlyOnceWith({
+      ...(includeTheme && { theme: "light" }),
+      app_status_bar_enabled: expect.any(Boolean),
+    }),
+  );
 
   storeMocks.state = {
     ...storeMocks.state,
@@ -270,7 +274,6 @@ async function verifyNewerSaveResponseWinsOverOlderLiveUpdate(includeTheme: bool
 
   await waitFor(() => expect(storeMocks.setUserSettings).toHaveBeenCalledOnce());
   expect(picker.textContent).toContain("Dark");
-  expect(themeMocks.commitTheme).not.toHaveBeenCalled();
   expect(themeMocks.previewTheme).not.toHaveBeenCalled();
   expect(picker.getAttribute(DATA_SETTINGS_DIRTY_ATTRIBUTE)).toBe("false");
   expect(storeMocks.setUserSettings).toHaveBeenCalledWith(
@@ -283,7 +286,6 @@ beforeEach(() => {
   storeMocks.setUserSettings.mockReset();
   themeMocks.savedTheme = "system";
   themeMocks.previewTheme.mockReset();
-  themeMocks.commitTheme.mockReset();
   themeMocks.restoreTheme.mockReset();
   storeMocks.previewSettingsMenuMode.mockReset();
   storeMocks.commitSettingsMenuMode.mockReset();

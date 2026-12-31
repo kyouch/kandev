@@ -1,6 +1,6 @@
 # 0041: Backend-Owned Portable User Settings
 
-**Status:** accepted (amended 2026-11-19)
+**Status:** accepted (amended 2026-12-31)
 **Date:** 2026-07-15
 **Area:** frontend, backend
 
@@ -34,6 +34,12 @@ The frontend can read legacy browser colors only as migration input. The
 backend imports a legacy color only when no stored color decision exists for
 that task. The frontend removes the legacy value after a successful import. It
 does not use legacy data as an authoritative display fallback.
+
+The color theme and the display language are portable personal settings. The
+backend stores them for the user. A browser keeps a copy of the last theme and
+language for one reason: pages that have no signed-in user yet. The copy never
+decides for a user with a saved value. Old browser values follow the import rule
+of the task colors, per setting, and each browser offers them once.
 
 The backend also owns the effective value of an omitted portable setting. It
 starts from one default settings value and overlays fields present in the
@@ -128,6 +134,9 @@ replacing concurrent additions.
   unaffected.
 - Manual task colors follow a user across browsers without changing another
   user's task presentation.
+- The theme and language follow a user across browsers. A person who wants
+  different fixed themes on two devices can no longer have them. **System** still
+  follows each device.
 - Per-task patches and clear tombstones prevent stale browsers from replacing
   other colors or restoring a cleared color during migration.
 - The legacy import path is temporary. Tombstones can be removed only after

@@ -159,6 +159,8 @@ type UserSettings struct {
 	WorkspaceID                       string                            `json:"workspace_id"`
 	KanbanViewMode                    string                            `json:"kanban_view_mode"`
 	StartupPage                       string                            `json:"startup_page"`
+	Theme                             string                            `json:"theme"`  // empty until the user chooses one
+	Locale                            string                            `json:"locale"` // empty until the user chooses one
 	WorkflowFilterID                  string                            `json:"workflow_filter_id"`
 	WorkflowFilterIDs                 []string                          `json:"workflow_filter_ids"`
 	RepositoryIDs                     []string                          `json:"repository_ids"`

@@ -458,6 +458,8 @@ export const test = backendFixture.extend<
           kanban_hidden_step_ids: {},
           // Keep startup routing deterministic for tests that open bare home.
           startup_page: "task_overview",
+          theme: "",
+          locale: "",
           // Reset to the default (off). Prevent-auto-start tests flip this via
           // saveUserSettings; without this reset it would leak into unrelated
           // tests running later in the same worker.
@@ -784,6 +786,8 @@ test.beforeEach(async ({ apiClient, backend, seedData }) => {
       tasks_list_sort: "updated_desc",
       tasks_list_group: "state",
       startup_page: "task_overview",
+      theme: "",
+      locale: "",
       show_anchored_prompt_bar: false,
       show_scroll_to_last_prompt: true,
       show_scroll_to_start: false,
@@ -816,6 +820,8 @@ export async function setupPage(page: Page, backend: BackendContext): Promise<vo
   await page.addInitScript(
     ({ backendPort }: { backendPort: string }) => {
       localStorage.setItem("kandev.onboarding.completed", "true");
+      // Tests choose the theme and language of one browser; keep them out of the user settings.
+      localStorage.setItem("kandev.settings.browserPreferencesImported.v1", "1");
       // Set the window global that getBackendConfig() reads for API/WS connections
       // (e2e tests run frontend and backend on separate ports, like dev mode)
       window.__KANDEV_API_PORT = backendPort;

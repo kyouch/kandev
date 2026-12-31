@@ -32,6 +32,8 @@ func mapUserSettingsState(response userdto.UserSettingsResponse, workspaceID str
 		"workspaceId":                     effectiveWorkspaceID,
 		"kanbanViewMode":                  nullString(settings.KanbanViewMode),
 		"startupPage":                     usermodels.NormalizeStartupPage(settings.StartupPage),
+		"theme":                           nullString(settings.Theme),
+		"locale":                          nullString(settings.Locale),
 		"workflowId":                      nullString(settings.WorkflowFilterID),
 		"workflowFilterIds":               stringSlice(settings.WorkflowFilterIDs),
 		"selectionWorkspaceId":            nullString(settings.WorkspaceID),

@@ -21,6 +21,10 @@ import { isThemeSelection, resolveEffectiveTheme } from "@/lib/theme/theme-resol
 import { applyThemeColors } from "@/lib/theme/theme-dom";
 import { useThemeInventory } from "@/hooks/domains/plugins/use-theme-inventory";
 import { t } from "@/lib/i18n";
+import { toast } from "@/lib/toast/sonner";
+import { useOptionalAppStore, useOptionalAppStoreApi } from "@/components/state-provider";
+import { mapLatestUserSettingsResponse } from "@/lib/ssr/user-settings";
+import { createQueuedUserSettingsSyncWithResponse } from "@/lib/user-settings-sync";
 
 export type ResolvedTheme = "light" | "dark";
 
@@ -31,7 +35,8 @@ type ThemeContextValue = {
   selectTheme: (theme: Theme) => Promise<void>;
   captureThemeSaveGuard: () => () => boolean;
   previewTheme: (theme: string) => void;
-  commitTheme: (theme: string) => void;
+  /** Throws while an installed theme is missing or not loaded. */
+  assertThemeReady: (theme: Theme) => void;
   restoreTheme: () => void;
   resolvedTheme: ResolvedTheme;
   systemTheme: ResolvedTheme;
@@ -86,30 +91,75 @@ function applyTheme(attribute: AppThemeProviderProps["attribute"], resolvedTheme
   root.setAttribute(attribute ?? "data-theme", resolvedTheme);
 }
 
-function useThemePreference(storageKey: string, defaultTheme: Theme, systemTheme: ResolvedTheme) {
-  const [savedTheme, setSavedTheme] = useState<Theme>(() =>
-    readStoredTheme(storageKey, defaultTheme),
+const syncTheme = createQueuedUserSettingsSyncWithResponse<Theme>((theme) => ({ theme }));
+
+/** The browser copy serves pages shown before sign-in and users who have not chosen yet. */
+function writeThemeCopy(storageKey: string, theme: Theme) {
+  try {
+    window.localStorage.setItem(storageKey, theme);
+  } catch {
+    // The server keeps the choice.
+  }
+}
+
+/** The saved theme belongs to the user settings. A choice shows at once while its save is pending. */
+function useSavedTheme(storageKey: string, defaultTheme: Theme) {
+  const store = useOptionalAppStoreApi();
+  const serverTheme = useOptionalAppStore((state) => state.userSettings.theme, null);
+  const [browserTheme] = useState<Theme>(() => readStoredTheme(storageKey, defaultTheme));
+  const [pendingTheme, setPendingTheme] = useState<Theme | null>(null);
+  const latestSave = useRef(0);
+
+  useEffect(() => {
+    if (serverTheme) writeThemeCopy(storageKey, serverTheme);
+  }, [serverTheme, storageKey]);
+
+  const saveTheme = useCallback(
+    async (nextTheme: Theme) => {
+      if (!store) return;
+      const save = ++latestSave.current;
+      setPendingTheme(nextTheme);
+      try {
+        const response = await syncTheme(nextTheme);
+        const { userSettings, setUserSettings } = store.getState();
+        setUserSettings(mapLatestUserSettingsResponse(response, userSettings));
+      } finally {
+        if (save === latestSave.current) setPendingTheme(null);
+      }
+    },
+    [store],
   );
-  const [theme, setThemeState] = useState(savedTheme);
+
+  return { savedTheme: pendingTheme ?? serverTheme ?? browserTheme, saveTheme };
+}
+
+function useThemePreference(storageKey: string, defaultTheme: Theme, systemTheme: ResolvedTheme) {
+  const { savedTheme, saveTheme } = useSavedTheme(storageKey, defaultTheme);
+  const [preview, setPreview] = useState<Theme | null>(null);
+  const theme = preview ?? savedTheme;
+  // A preview that got saved must follow later changes again.
+  useEffect(() => {
+    setPreview((current) => (current === savedTheme ? null : current));
+  }, [savedTheme]);
   const { inventory, definitions, error, refresh, selectInstalled, cancelSelection } =
     useThemeInventory(theme);
   const selectionRevision = useRef(0);
+  const latestSavedTheme = useRef(savedTheme);
+  latestSavedTheme.current = savedTheme;
   // Appearance saves and definition fetches can both outlive a newer selection.
   const captureThemeSaveGuard = useCallback(() => {
     const revision = selectionRevision.current;
-    const stored = window.localStorage.getItem(storageKey);
-    return () =>
-      revision === selectionRevision.current && stored === window.localStorage.getItem(storageKey);
-  }, [storageKey]);
+    const saved = latestSavedTheme.current;
+    return () => revision === selectionRevision.current && saved === latestSavedTheme.current;
+  }, []);
   const persist = useCallback(
     (nextTheme: Theme) => {
       cancelSelection();
-      window.localStorage.setItem(storageKey, nextTheme);
       selectionRevision.current++;
-      setSavedTheme(nextTheme);
-      setThemeState(nextTheme);
+      setPreview(null);
+      return saveTheme(nextTheme);
     },
-    [cancelSelection, storageKey],
+    [cancelSelection, saveTheme],
   );
 
   const selectTheme = useCallback(
@@ -118,45 +168,54 @@ function useThemePreference(storageKey: string, defaultTheme: Theme, systemTheme
       if (!nextTheme.startsWith("theme:")) return persist(nextTheme);
       selectionRevision.current++;
       const current = captureThemeSaveGuard();
-      return selectInstalled(nextTheme, (choice) => {
-        if (current()) persist(choice);
+      let saving: Promise<void> | undefined;
+      await selectInstalled(nextTheme, (choice) => {
+        if (current()) saving = persist(choice);
       });
+      return saving;
     },
     [captureThemeSaveGuard, selectInstalled, persist],
   );
 
-  const commitTheme = useCallback(
+  const assertThemeReady = useCallback(
+    (nextTheme: Theme) => {
+      if (!nextTheme.startsWith("theme:")) return;
+      const candidate = resolveEffectiveTheme(nextTheme, systemTheme, inventory, definitions);
+      if (candidate.status !== "ready") throw new Error(t("plugins:failedToLoadPlugins"));
+    },
+    [systemTheme, inventory, definitions],
+  );
+
+  const setTheme = useCallback(
     (nextTheme: string) => {
       if (!isThemeSelection(nextTheme)) return;
-      if (nextTheme.startsWith("theme:")) {
-        const candidate = resolveEffectiveTheme(nextTheme, systemTheme, inventory, definitions);
-        if (candidate.status !== "ready") throw new Error(t("plugins:failedToLoadPlugins"));
-      }
-      persist(nextTheme);
+      assertThemeReady(nextTheme);
+      persist(nextTheme).catch(() => toast.error(t("common:commandThemeFailed")));
     },
-    [persist, systemTheme, inventory, definitions],
+    [assertThemeReady, persist],
   );
 
   const previewTheme = useCallback(
     (nextTheme: string) => {
       if (!isThemeSelection(nextTheme)) return;
       cancelSelection();
-      setThemeState(nextTheme);
+      setPreview(nextTheme === latestSavedTheme.current ? null : nextTheme);
     },
     [cancelSelection],
   );
 
   const restoreTheme = useCallback(() => {
     cancelSelection();
-    setThemeState(savedTheme);
-  }, [cancelSelection, savedTheme]);
+    setPreview(null);
+  }, [cancelSelection]);
 
   return {
     theme,
     savedTheme,
+    setTheme,
     selectTheme,
     captureThemeSaveGuard,
-    commitTheme,
+    assertThemeReady,
     restoreTheme,
     previewTheme,
     inventory,
@@ -178,9 +237,10 @@ export function AppThemeProvider({
   const {
     theme,
     savedTheme,
+    setTheme,
     selectTheme,
     captureThemeSaveGuard,
-    commitTheme,
+    assertThemeReady,
     restoreTheme,
     previewTheme,
     inventory,
@@ -229,11 +289,11 @@ export function AppThemeProvider({
     () => ({
       theme,
       savedTheme,
-      setTheme: commitTheme,
+      setTheme,
       selectTheme,
       captureThemeSaveGuard,
       previewTheme,
-      commitTheme,
+      assertThemeReady,
       restoreTheme,
       resolvedTheme,
       systemTheme,
@@ -243,9 +303,10 @@ export function AppThemeProvider({
       refreshThemes: refresh,
     }),
     [
+      setTheme,
       selectTheme,
       captureThemeSaveGuard,
-      commitTheme,
+      assertThemeReady,
       previewTheme,
       resolvedTheme,
       restoreTheme,
@@ -272,7 +333,7 @@ export function useTheme(): ThemeContextValue {
     selectTheme: async () => {},
     captureThemeSaveGuard: () => () => true,
     previewTheme: () => {},
-    commitTheme: () => {},
+    assertThemeReady: () => {},
     restoreTheme: () => {},
     resolvedTheme: getSystemTheme(),
     systemTheme: getSystemTheme(),

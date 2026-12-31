@@ -43,6 +43,8 @@ vi.mock("@/components/task-create-dialog-handlers", () => ({
 
 import { useEnsureUserSettings } from "./use-ensure-user-settings";
 
+const NO_DISPLAY_CHOICE = { theme: null, locale: null };
+
 /** Builds a full default user-settings state marked as not loaded. */
 function makeUnloadedSettings(): UserSettingsState {
   return {
@@ -53,6 +55,7 @@ function makeUnloadedSettings(): UserSettingsState {
     selectionWorkspaceId: null,
     kanbanViewMode: null,
     startupPage: "task_overview",
+    ...NO_DISPLAY_CHOICE,
     repositoryIds: [],
     tasksListSort: "updated_desc",
     tasksListGroup: "workflow_step",

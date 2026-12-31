@@ -2,7 +2,7 @@
 status: active
 system: ui
 created: 2026-10-22
-updated: 2026-12-17
+updated: 2026-12-31
 owners:
   - kandev
 ---
@@ -68,9 +68,10 @@ stuck on a broken or unavailable palette.
 #### Acceptance criteria
 
 - **AC-UI-APP-THEMES-002.1:** Appearance shall preview a selection immediately;
-  explicit Save shall persist the choice on this browser/device. Reset,
+  explicit Save shall persist the choice for the user on
+  [every device](portable-display-preferences.md). Reset,
   discard, or reload before Save restores the saved choice. Newer drafts shall
-  survive an older Save acknowledgement, including storage-write failure recovery.
+  survive an older Save acknowledgement, including recovery from a failed save.
 - **AC-UI-APP-THEMES-002.2:** Saved themes shall restore after reload and backend
   restart when still eligible. Validated cached shell colors may prevent a
   light flash while the authoritative inventory loads. Missing/disabled/removed,
@@ -105,7 +106,7 @@ Users can change the application theme without leaving their current task.
   from Appearance. Users shall be able to distinguish duplicate names and
   identify the saved choice independently of focus, color and light/dark mode.
 - **AC-UI-APP-THEMES-003.2:** Selecting a choice shall close the palette,
-  apply the exact theme and save it on this device without opening Settings.
+  apply the exact theme and save it for the user without opening Settings.
   Appearance and the reloaded application shall reflect that choice. This
   includes the first use of an installed variant and a return to System.
 - **AC-UI-APP-THEMES-003.3:** Keyboard and touch users shall be able to filter
@@ -124,7 +125,7 @@ Users can change the application theme without leaving their current task.
 ## Out of scope
 
 A built-in Monokai rollout, a visual theme editor, separate editor/diff overrides,
-fonts/layout/icon themes, account preference synchronization, external IDEs,
+fonts/layout/icon themes, external IDEs,
 OS-native chrome, recoloring authored content/images, and a new plugin host theme
 API. Intentional fixed-dark terminals retain their existing behavior.
 The palette does not install themes or preview them on focus.

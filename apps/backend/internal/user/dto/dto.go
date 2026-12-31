@@ -22,6 +22,8 @@ type UserSettingsDTO struct {
 	WorkspaceID                       string                                  `json:"workspace_id"`
 	KanbanViewMode                    string                                  `json:"kanban_view_mode"`
 	StartupPage                       string                                  `json:"startup_page"`
+	Theme                             string                                  `json:"theme"`
+	Locale                            string                                  `json:"locale"`
 	WorkflowFilterID                  string                                  `json:"workflow_filter_id"`
 	WorkflowFilterIDs                 []string                                `json:"workflow_filter_ids"`
 	RepositoryIDs                     []string                                `json:"repository_ids"`
@@ -174,6 +176,9 @@ type UpdateUserSettingsRequest struct {
 	WorkspaceID                       *string                            `json:"workspace_id,omitempty"`
 	KanbanViewMode                    *string                            `json:"kanban_view_mode,omitempty"`
 	StartupPage                       *string                            `json:"startup_page,omitempty"`
+	Theme                             *string                            `json:"theme,omitempty"`
+	Locale                            *string                            `json:"locale,omitempty"`
+	BrowserImport                     *models.BrowserPreferenceImport    `json:"browser_import,omitempty"`
 	WorkflowFilterID                  *string                            `json:"workflow_filter_id,omitempty"`
 	WorkflowFilterIDs                 *[]string                          `json:"workflow_filter_ids,omitempty"`
 	RepositoryIDs                     *[]string                          `json:"repository_ids,omitempty"`
@@ -401,6 +406,8 @@ func FromUserSettings(settings *models.UserSettings) UserSettingsDTO {
 		WorkspaceID:                       settings.WorkspaceID,
 		KanbanViewMode:                    settings.KanbanViewMode,
 		StartupPage:                       models.NormalizeStartupPage(settings.StartupPage),
+		Theme:                             settings.Theme,
+		Locale:                            settings.Locale,
 		WorkflowFilterID:                  settings.WorkflowFilterID,
 		WorkflowFilterIDs:                 nonNilStrings(settings.WorkflowFilterIDs),
 		RepositoryIDs:                     settings.RepositoryIDs,

@@ -39,12 +39,20 @@ import { createDemoStats } from "./stats";
 import { workspaceFilePath, workspaceFilesForSession } from "./workspace-runtime";
 import { answerClarification, createTask, removeTask, updateTask } from "./task-http-runtime";
 
+/** Accept the theme and language. The browser copy keeps them after a reload. */
+function saveDisplayPreferences(input: Record<string, unknown>): DemoHttpResponse | null {
+  const { browser_import: imported, ...chosen } = input;
+  if (Object.keys(chosen).some((key) => key !== "theme" && key !== "locale")) return null;
+  return json({ settings: { ...(imported as object), ...chosen }, shell_options: [] });
+}
+
 export function routeBootHttp(
   path: string,
-  _method: string,
-  _input: Record<string, unknown>,
+  method: string,
+  input: Record<string, unknown>,
   _url: URL,
 ): DemoHttpResponse | null {
+  if (path === "/api/v1/user/settings" && method === "PATCH") return saveDisplayPreferences(input);
   if (path === "/health") return json({ status: "ok", mode: "browser-demo" });
   if (path === "/api/v1/features") return json({ office: false, plugins: false });
   if (path === "/api/v1/app-state") return json(createBootPayload(state));

@@ -17,7 +17,7 @@ This replaces the earlier unimplemented built-in-Monokai draft. No theme name
 gets a new branch or application stylesheet. Follow
 [the data-only contribution decision](../../../decisions/2026-10-22-data-only-theme-packages.md).
 
-`components/theme/app-theme.tsx` owns raw browser `theme`, preview/commit/restore,
+`components/theme/app-theme.tsx` owns the saved `theme`, preview/commit/restore,
 and binary `resolvedTheme`; `lib/settings/types.ts` repeats its selection type.
 `general-settings.tsx` owns the Appearance contributor and submitted revisions.
 The active SPA tokens are in `apps/web/app/globals.css`, not the duplicate palette
@@ -105,23 +105,23 @@ budget can be added only with evidence; it is a known engine limitation.
 ## Preview, persistence, startup, and failure
 
 Reuse Appearance's draft contributor. Preview is runtime-only. Save captures a
-reference/revision, validates eligibility and commits the raw theme key. A failed storage write does not advance
-savedTheme. If a later draft exists, restore its preview after committing the
+reference/revision, validates eligibility and saves the reference to the user settings
+([portable display preferences](portable-display-preferences.md)). A failed save returns to the previous savedTheme. If a later draft exists, restore its preview after committing the
 captured choice. Reset/discard uses the last successful saved reference.
 
-The initial implementation omits the optional shell-color cache. Only the saved
-reference is persisted; authenticated inventory and validated content remain the
+The initial implementation omits the optional shell-color cache. The browser
+keeps only a copy of the saved reference; authenticated inventory and validated content remain the
 single palette source. This avoids stale custom colors on auth screens and keeps
 startup storage failures harmless.
 
 A Vite transformIndexHtml hook injects a synchronous pre-paint script. Built-ins
-apply their scheme immediately; custom references initially use the system base
-until authenticated inventory/content validation finishes. Auth change/logout
-clears dynamic inventory and rendered package data, retaining only the device's
-saved preference string. No package is fetched pre-auth. Plugins are permanently
+apply their scheme immediately; custom references initially use the base from the
+boot inventory, or the system base without one, until content validation finishes.
+Auth change/logout clears dynamic inventory and rendered package data, retaining
+only the browser's copy of the preference string. No package is fetched pre-auth. Plugins are permanently
 available in this checkout; management retains the existing admin checks.
 
-An active-theme invalidation falls back to base without changing storage. Show
+An active-theme invalidation falls back to base without changing the saved theme. Show
 localized status/retry and a direct Appearance recovery path. Plain-code fallback
 uses effective foreground/background. Preserve the old visual result while a new
 valid renderer theme compiles where possible, then publish the latest requested
@@ -151,8 +151,8 @@ base as saved for a missing reference. Keep built-ins available during inventory
 loading. Rebuild on inventory, locale and selection changes.
 
 Use the standard close-on-selection action. The app-level `AppThemeProvider`
-owns the selection after the palette closes. Keep the existing synchronous
-Appearance save contract. Share its validated storage write with the palette.
+owns the selection after the palette closes. Appearance and the palette share
+one validated save.
 
 1. If `theme` differs from `savedTheme`, leave the preview intact. Explain
    how to finish the edit in Appearance. Browsing never calls `previewTheme`.
@@ -165,17 +165,16 @@ Appearance save contract. Share its validated storage write with the palette.
    Ignore superseded results. Reject a removed or changed target.
 4. Validate readiness with `resolveEffectiveTheme` against current data,
    including the returned definition. Avoid a pre-request React closure over
-   the old definitions. Persist the reference before advancing saved and
-   visible state. Reuse the digest cache and existing transition suppression.
+   the old definitions. Show the choice while its save is pending. Reuse the digest cache and existing transition suppression.
 5. On a current failure, show a localized toast. Leave the prior theme intact
    and allow another selection. A failed request must not interrupt the
    active theme's own loading or recovery.
 
 When Appearance is mounted, synchronize its clean theme field and saved
 baseline with provider commits. Preserve unrelated edits. Before a delayed
-write, compare the local selection revision and the value in browser storage
-with the values at submission. A new palette choice or a different value
-saved in another tab supersedes the write. Only restore a later draft preview
+write, compare the local selection revision and the saved theme with the
+values at submission. A new palette choice or a different value saved in
+another browser supersedes the write. Only restore a later draft preview
 after committing the submitted theme. A save of unrelated settings must leave
 pending theme loads alone. No new permission, endpoint or storage key is needed.
 

@@ -4044,6 +4044,65 @@
           "settings_href": "/settings/preferences"
         },
         {
+          "key": "user_settings.theme",
+          "field_path": "theme",
+          "label": "color theme",
+          "description": "Portable preference owned by the current user.",
+          "json_type": "string",
+          "support": "supported",
+          "classification": "writable",
+          "owner": "user-settings",
+          "writable": true,
+          "validator": "user-settings",
+          "authority": "user.self",
+          "default_behavior": "system",
+          "change_timing": "immediate",
+          "settings_href": "/settings/preferences/appearance"
+        },
+        {
+          "key": "user_settings.locale",
+          "field_path": "locale",
+          "label": "display language",
+          "description": "Portable preference owned by the current user.",
+          "json_type": "string",
+          "support": "supported",
+          "classification": "writable",
+          "owner": "user-settings",
+          "writable": true,
+          "validator": "user-settings",
+          "authority": "user.self",
+          "default_behavior": "negotiated from the browser",
+          "change_timing": "immediate",
+          "settings_href": "/settings/preferences/appearance"
+        },
+        {
+          "key": "user_settings.browser_import",
+          "field_path": "browser_import",
+          "label": "one-time browser value import",
+          "description": "Portable preference owned by the current user.",
+          "json_type": "object",
+          "support": "supported",
+          "classification": "writable",
+          "owner": "user-settings",
+          "writable": true,
+          "validator": "user-settings",
+          "authority": "user.self",
+          "change_timing": "future_views",
+          "settings_href": "/settings/preferences",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "locale": {
+                "type": "string"
+              },
+              "theme": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        {
           "key": "user_settings.workflow_filter_id",
           "field_path": "workflow_filter_id",
           "label": "workflow filter",
@@ -6224,6 +6283,7 @@
       "app_status_bar_enabled",
       "app_status_bar_order",
       "auto_focus_new_tasks",
+      "browser_import",
       "changes_panel_layout",
       "changes_panel_show_ignored",
       "chat_submit_key",
@@ -6248,6 +6308,7 @@
       "kanban_view_mode",
       "keyboard_shortcuts",
       "last_seen_display",
+      "locale",
       "lsp_auto_install_languages",
       "lsp_auto_start_languages",
       "lsp_server_configs",
@@ -6295,6 +6356,7 @@
       "terminal_font_family",
       "terminal_font_size",
       "terminal_link_behavior",
+      "theme",
       "thread_active_view_id",
       "thread_view_draft",
       "thread_views",

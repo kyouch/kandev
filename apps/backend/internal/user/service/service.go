@@ -69,6 +69,9 @@ type UpdateUserSettingsRequest struct {
 	WorkspaceID                       *string
 	KanbanViewMode                    *string
 	StartupPage                       *string
+	Theme                             *string
+	Locale                            *string
+	BrowserImport                     *models.BrowserPreferenceImport
 	WorkflowFilterID                  *string
 	WorkflowFilterIDs                 *[]string
 	RepositoryIDs                     *[]string
@@ -500,6 +503,9 @@ func applyBasicSettings(settings *models.UserSettings, req *UpdateUserSettingsRe
 	}
 	if req.JiraDefaultViewID != nil {
 		settings.JiraDefaultViewID = strings.TrimSpace(*req.JiraDefaultViewID)
+	}
+	if err := applyDisplayPreferences(settings, req); err != nil {
+		return err
 	}
 	if err := applySidebarPresentationSettings(settings, req); err != nil {
 		return err
@@ -1486,6 +1492,8 @@ func (s *Service) publishUserSettingsEvent(ctx context.Context, settings *models
 		"workspace_id":                             settings.WorkspaceID,
 		"kanban_view_mode":                         settings.KanbanViewMode,
 		"startup_page":                             models.NormalizeStartupPage(settings.StartupPage),
+		"theme":                                    settings.Theme,
+		"locale":                                   settings.Locale,
 		"workflow_filter_id":                       settings.WorkflowFilterID,
 		"workflow_filter_ids":                      nonNilStrings(settings.WorkflowFilterIDs),
 		"repository_ids":                           settings.RepositoryIDs,

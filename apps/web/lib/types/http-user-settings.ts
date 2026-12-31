@@ -279,6 +279,10 @@ export type UserSettings = {
   workspace_id: WorkspaceId;
   kanban_view_mode?: string;
   startup_page?: StartupPage;
+  /** Empty until the user chooses one. */
+  theme?: string;
+  /** Empty until the user chooses one. */
+  locale?: string;
   workflow_filter_id?: string;
   workflow_filter_ids?: string[];
   repository_ids: string[];
@@ -391,6 +395,10 @@ export type UserSettingsUpdatePayload = {
   workflow_filter_ids?: string[];
   kanban_view_mode?: string;
   startup_page?: StartupPage;
+  theme?: string;
+  locale?: string;
+  /** Values an older version kept in this browser; stored only where the user has none. */
+  browser_import?: { theme?: string; locale?: string };
   repository_ids?: string[];
   tasks_list_sort?: string;
   tasks_list_group?: string;

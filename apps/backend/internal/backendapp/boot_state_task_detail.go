@@ -175,6 +175,9 @@ func taskDetailSidebarQuery(
 		return query, prefs
 	}
 	settingsState := *settings
+	if i18n.Supported(settingsState.Locale) {
+		query.Locale = settingsState.Locale
+	}
 	views := settingsState.SidebarViews
 	activeViewID := settingsState.SidebarActiveViewID
 	draft := settingsState.SidebarDraft

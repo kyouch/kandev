@@ -133,11 +133,10 @@ test.describe("i18n lazy catalogs", () => {
       `Untranslated keys rendered on a cold zh-cn boot: ${rawKeys.join(", ")}`,
     ).toEqual([]);
 
-    // No cookie restore here on purpose. `kandev_locale` is browser state and
-    // nothing else — the switcher persists it with `document.cookie` and writes
-    // nothing server-side — while the `testPage` fixture opens a fresh
-    // `browser.newContext()` per test and closes it in teardown. The cookie dies
-    // with the context whether this test passes or throws, so a restore step
-    // would only ever be a conditional no-op that reads like a real guarantee.
+    // No cookie restore here on purpose. This test sets only the cookie, and
+    // the `testPage` fixture opens a fresh `browser.newContext()` per test and
+    // closes it in teardown. The cookie dies with the context whether this test
+    // passes or throws, so a restore step would only ever be a conditional no-op
+    // that reads like a real guarantee.
   });
 });

@@ -112,6 +112,19 @@ describe("browser demo sidebar bootstrap", () => {
 });
 
 describe("browser demo worker HTTP runtime", () => {
+  it("accepts the theme and language but no other user settings", async () => {
+    const path = "/api/v1/user/settings";
+    expect((await requestHttp("PATCH", path, { theme: "dark" })).body).toMatchObject({
+      settings: { theme: "dark" },
+    });
+    expect(
+      (await requestHttp("PATCH", path, { browser_import: { theme: "light", locale: "fr" } })).body,
+    ).toMatchObject({ settings: { theme: "light", locale: "fr" } });
+    expect(
+      (await requestHttp("PATCH", path, { theme: "dark", startup_page: "threads" })).status,
+    ).toBe(501);
+  });
+
   it("serves the workspace and repository scripts used by settings and task panels", async () => {
     const workspace = await get(`/api/v1/workspaces/${DEMO_IDS.workspace}`);
     const scripts = await get(`/api/v1/repositories/${DEMO_IDS.repository}/scripts`);

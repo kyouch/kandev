@@ -30,6 +30,8 @@ import { WebSocketConnector } from "@/components/ws-connector";
 import { NeedsYouInboxBridge } from "@/components/needs-you-inbox/needs-you-inbox-bridge";
 import { WorkspaceRunningCountsBridge } from "@/components/workspace-running-counts-bridge";
 import { useWindowControlsOverlay } from "@/hooks/use-window-controls-overlay";
+import { useBrowserPreferenceImport } from "@/hooks/domains/settings/use-browser-preference-import";
+import { useSavedLocale } from "@/hooks/domains/settings/use-saved-locale";
 import { useTaskColorMigration } from "@/hooks/use-task-color-migration";
 import { CommandRegistryProvider } from "@/lib/commands/command-registry";
 import { I18nProvider } from "@/lib/i18n/provider";
@@ -62,6 +64,8 @@ function AppToaster() {
 
 export function AppShell({ children }: AppShellProps) {
   useTaskColorMigration();
+  useBrowserPreferenceImport();
+  useSavedLocale();
 
   const titlebar = useWindowControlsOverlay();
   const shellStyle = {

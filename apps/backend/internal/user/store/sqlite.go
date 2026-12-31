@@ -886,6 +886,8 @@ func marshalUserSettingsPayload(settings *models.UserSettings) ([]byte, error) {
 		"workspace_id":                             settings.WorkspaceID,
 		"kanban_view_mode":                         settings.KanbanViewMode,
 		"startup_page":                             models.NormalizeStartupPage(settings.StartupPage),
+		"theme":                                    settings.Theme,
+		"locale":                                   settings.Locale,
 		"workflow_filter_id":                       settings.WorkflowFilterID,
 		"workflow_filter_ids":                      settings.WorkflowFilterIDs,
 		"repository_ids":                           settings.RepositoryIDs,
@@ -1099,6 +1101,8 @@ func scanUserSettings(scanner interface{ Scan(dest ...any) error }, userID strin
 		WorkspaceID                       string                                  `json:"workspace_id"`
 		KanbanViewMode                    string                                  `json:"kanban_view_mode"`
 		StartupPage                       string                                  `json:"startup_page"`
+		Theme                             string                                  `json:"theme"`
+		Locale                            string                                  `json:"locale"`
 		WorkflowFilterID                  string                                  `json:"workflow_filter_id"`
 		WorkflowFilterIDs                 []string                                `json:"workflow_filter_ids"`
 		RepositoryIDs                     []string                                `json:"repository_ids"`
@@ -1192,6 +1196,8 @@ func scanUserSettings(scanner interface{ Scan(dest ...any) error }, userID strin
 	settings.WorkspaceID = payload.WorkspaceID
 	settings.KanbanViewMode = payload.KanbanViewMode
 	settings.StartupPage = models.NormalizeStartupPage(payload.StartupPage)
+	settings.Theme = payload.Theme
+	settings.Locale = payload.Locale
 	settings.WorkflowFilterID = payload.WorkflowFilterID
 	settings.WorkflowFilterIDs = payload.WorkflowFilterIDs
 	if len(settings.WorkflowFilterIDs) == 0 {

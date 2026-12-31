@@ -1,7 +1,15 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useTheme } from "@/components/theme/app-theme";
+import { StateProvider } from "@/components/state-provider";
 import { ThemeProvider } from "./theme-provider";
+
+vi.mock("@/lib/api/domains/settings-api", () => ({
+  updateUserSettings: async ({ theme }: { theme: string }) => ({
+    settings: { theme, revision: 1 },
+    shell_options: [],
+  }),
+}));
 
 class FakeWindowControlsOverlay extends EventTarget implements KandevWindowControlsOverlay {
   visible = true;
@@ -57,9 +65,11 @@ describe("ThemeProvider desktop PWA title bar", () => {
 
   it("uses the resolved app theme for the desktop PWA window-control surface", async () => {
     render(
-      <ThemeProvider>
-        <ThemeSwitch />
-      </ThemeProvider>,
+      <StateProvider>
+        <ThemeProvider>
+          <ThemeSwitch />
+        </ThemeProvider>
+      </StateProvider>,
     );
 
     await waitFor(() => {

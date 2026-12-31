@@ -18,6 +18,8 @@ import { type UserSettingsState } from "@/lib/state/slices/settings/types";
 import type { SidebarTaskPrefsApi, UserSettings, UserSettingsResponse } from "@/lib/types/http";
 import { parseSidebarTaskColorAutomation } from "@/lib/task-color-automation-settings";
 import { parseSidebarTaskColors } from "@/lib/task-colors";
+import { isThemeSelection } from "@/lib/theme/theme-resolver";
+import { isSupportedLocale, normalizeLocale } from "@/lib/i18n";
 import type {
   LspStatusLocation,
   LastSeenDisplay,
@@ -53,6 +55,8 @@ export function createDefaultUserSettings(): UserSettingsState {
     selectionWorkspaceId: null,
     kanbanViewMode: null,
     startupPage: "task_overview",
+    theme: null,
+    locale: null,
     repositoryIds: [],
     tasksListSort: DEFAULT_TASKS_LIST_SORT,
     tasksListGroup: DEFAULT_TASKS_LIST_GROUP,
@@ -415,6 +419,10 @@ function buildBehaviorFields(s: UserSettingsData, current: UserSettingsState) {
 /** Maps appearance-related API fields onto state, falling back to current values. */
 function buildAppearanceFields(s: UserSettingsData, current: UserSettingsState) {
   return {
+    theme: mapDefined(s.theme, current.theme, (value) => (isThemeSelection(value) ? value : null)),
+    locale: mapDefined(s.locale, current.locale, (value) =>
+      isSupportedLocale(value) ? normalizeLocale(value) : null,
+    ),
     showAnchoredPromptBar: s.show_anchored_prompt_bar ?? current.showAnchoredPromptBar,
     showScrollToLastPrompt: s.show_scroll_to_last_prompt ?? current.showScrollToLastPrompt,
     showScrollToStart: s.show_scroll_to_start ?? current.showScrollToStart,

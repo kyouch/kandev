@@ -1575,6 +1575,8 @@ export class ApiClient {
       terminal_font_family?: string;
       terminal_font_size?: number;
       startup_page?: "task_overview" | "last_task" | "threads";
+      theme?: string;
+      locale?: string;
       sidebar_fast_actions_enabled?: boolean;
       sidebar_new_task_style?: "simple" | "compact";
       sidebar_hover_enabled?: boolean;

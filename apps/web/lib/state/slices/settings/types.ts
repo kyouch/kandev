@@ -36,6 +36,8 @@ import type {
   TasksListSortPreference,
 } from "@/lib/tasks/tasks-list-options";
 import type { KanbanSort } from "@/lib/kanban/kanban-sort";
+import type { ThemeSelection } from "@/lib/theme/theme-types";
+import type { SupportedLocale } from "@/lib/i18n";
 import type { TaskPriority } from "@/lib/types/http";
 import type { SleepInhibitionResponse } from "@/lib/types/system";
 import type { AgentProfileKind } from "@/lib/types/agent-profile";
@@ -475,6 +477,10 @@ export type UserSettingsState = {
   workspaceId: string | null;
   kanbanViewMode: string | null;
   startupPage: StartupPage;
+  /** Null until the user chooses one. */
+  theme: ThemeSelection | null;
+  /** Null until the user chooses one. */
+  locale: SupportedLocale | null;
   workflowId: string | null;
   /** Persisted workflow selection; empty means all workflows. */
   workflowFilterIds: string[];

@@ -63,6 +63,14 @@ vi.mock("@/components/ws-connector", () => ({ WebSocketConnector: () => null }))
 vi.mock("@/components/workspace-running-counts-bridge", () => ({
   WorkspaceRunningCountsBridge: () => null,
 }));
+vi.mock("@/hooks/domains/settings/use-browser-preference-import", () => ({
+  useBrowserPreferenceImport: () => undefined,
+}));
+
+vi.mock("@/hooks/domains/settings/use-saved-locale", () => ({
+  useSavedLocale: () => undefined,
+}));
+
 vi.mock("@/hooks/use-task-color-migration", () => ({
   useTaskColorMigration: () => undefined,
 }));

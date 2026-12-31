@@ -109,6 +109,9 @@ export function buildAppearanceUserSettingsPatch(
   // i18n-exempt: unreachable invariant guard; the contributor presents localized validation.
   if (delay === null) throw new Error("Invalid sidebar hover delay");
   const patch: UserSettingsUpdatePayload = {};
+  if (submitted.theme !== saved.theme) {
+    patch.theme = submitted.theme;
+  }
   if (submitted.sidebarHoverEnabled !== saved.sidebarHoverEnabled) {
     patch.sidebar_hover_enabled = submitted.sidebarHoverEnabled;
   }

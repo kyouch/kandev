@@ -243,6 +243,8 @@ export const kubernetesTest = backendFixture.extend<
     await page.addInitScript(
       ({ backendPort }: { backendPort: string }) => {
         localStorage.setItem("kandev.onboarding.completed", "true");
+        // Tests choose the theme and language of one browser; keep them out of the user settings.
+        localStorage.setItem("kandev.settings.browserPreferencesImported.v1", "1");
         window.__KANDEV_API_PORT = backendPort;
       },
       { backendPort: String((backend as BackendContext).port) },
