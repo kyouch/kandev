@@ -314,5 +314,106 @@ None.
 ## Results
 
 ```json
-[]
+[
+  {
+    "id": "count-and-refuse",
+    "attempt": 1,
+    "revision": "2563a8c89",
+    "digest": "d36294fa07ad249e45402bd49375c5b8db3f9e453e3af1c84105e7fd9c5bef02",
+    "observed": "The task store, workflow, steptelemetry, settings catalog and store conformance tests passed on SQLite. No PostgreSQL server was available, so the PostgreSQL variants were skipped.",
+    "evidence": [
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-small.log",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-store.log"
+    ],
+    "sha256": {
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-small.log": "f41133daa843224c89694780d48a3e743035c67b83cf6ddf53d7d971cc22819d",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-store.log": "3ebf05ca140f9b0b45986854de9d7bd942e55de15f582c2064e82117dd068661"
+    },
+    "verdict": "pass"
+  },
+  {
+    "id": "every-path-respects-the-hold",
+    "attempt": 1,
+    "revision": "2563a8c89",
+    "digest": "d36294fa07ad249e45402bd49375c5b8db3f9e453e3af1c84105e7fd9c5bef02",
+    "observed": "The MCP, orchestrator, task service, task handler and status summary tests passed for both completion paths.",
+    "evidence": [
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-small.log",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-store.log",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-service.log",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-orch.log",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-backendapp.log"
+    ],
+    "sha256": {
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-backendapp.log": "a2c9e85bbf498206f49540092e896b312672cf2277a87d4d2d8336d8fad8bb9c",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-orch.log": "45fa927e69bc17317833bf7290ab58d4bc55763b3b63fa82a60d76e6a58d581f",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-service.log": "249f81eb398a3ed92af6e9a574a325cdb0223a226131315e3e3224b7bca3f57a",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-small.log": "f41133daa843224c89694780d48a3e743035c67b83cf6ddf53d7d971cc22819d",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/go-store.log": "3ebf05ca140f9b0b45986854de9d7bd942e55de15f582c2064e82117dd068661"
+    },
+    "verdict": "pass"
+  },
+  {
+    "id": "loop-ends-and-a-person-decides",
+    "attempt": 1,
+    "revision": "2563a8c89",
+    "digest": "d36294fa07ad249e45402bd49375c5b8db3f9e453e3af1c84105e7fd9c5bef02",
+    "observed": "3 desktop and 2 phone browser tests passed, and 30 unchanged browser tests for automatic moves, step settings and queues. The loop also stopped, went on after Send back by keyboard and stopped again in a hand test in the light and dark theme.",
+    "evidence": [
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/e2e-desktop.log",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/e2e-phone.log",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/e2e-control.log",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/hand/hand.log"
+    ],
+    "sha256": {
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/e2e-control.log": "95d1313433080c8ba6fefd52e88eca2ada728d760b72ab1e230ae6d4fb272ec0",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/e2e-desktop.log": "910663a42a244fe7473de8a14861dcd6dabf36a845bdfd77cf9642a5c154e147",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/e2e-phone.log": "d7951bf01804d6971872a27583f54360306793e761d95162b1cbb972fe59194f",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/hand/hand.log": "91629f68d019caef8d4147d2ea5878111151a8462996ff30454fc5281d0a64f7",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/public/desktop-board.png": "56963addd6d2d52e8387e62c6b0a578c7e564b77b9c15b7e13e8f525d376b86b",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/public/desktop-settings.png": "1ff1433f3466d926ff7b3a5f5d147b5779b28bdb62efc11c7e6ede7362435f96",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/public/desktop-task.png": "7da1e0e6c4558911ea522f58423bde8b477daa71397f08d279a23f496a2526d2",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/public/phone-board.png": "024a00a6990949b52843a8c47903ff1d6d478becc2cb8b0104a141cd67db5b5d",
+      "~/.cache/kdev-control/runs/step-rework-limit/a1/public/phone-task.png": "2ef42d5a06612113777e650d675c8da4a1f6c82a0075d74e9384bedeb181c3aa"
+    },
+    "verdict": "pass",
+    "review": {
+      "desktop/board": {
+        "capture": "~/.cache/kdev-control/runs/step-rework-limit/a1/public/desktop-board.png",
+        "simplicity": "One badge on the card, no new column or icon to learn.",
+        "visual": "UI-01. Two balanced lines in the narrow column, readable in the light and dark theme.",
+        "simplicity_verdict": "pass",
+        "visual_verdict": "pass"
+      },
+      "desktop/task": {
+        "capture": "~/.cache/kdev-control/runs/step-rework-limit/a1/public/desktop-task.png",
+        "simplicity": "One notice with the reason, the last findings and one button.",
+        "visual": "UI-02. The button is beside the text and visible in both themes. Long findings scroll.",
+        "simplicity_verdict": "pass",
+        "visual_verdict": "pass"
+      },
+      "desktop/settings": {
+        "capture": "~/.cache/kdev-control/runs/step-rework-limit/a1/public/desktop-settings.png",
+        "simplicity": "One number in the existing list of step settings.",
+        "visual": "UI-03. The row lines up with the other step settings.",
+        "simplicity_verdict": "pass",
+        "visual_verdict": "pass"
+      },
+      "phone/board": {
+        "capture": "~/.cache/kdev-control/runs/step-rework-limit/a1/public/phone-board.png",
+        "simplicity": "The same badge as on desktop.",
+        "visual": "UI-01. One line, no sideways scroll.",
+        "simplicity_verdict": "pass",
+        "visual_verdict": "pass"
+      },
+      "phone/task": {
+        "capture": "~/.cache/kdev-control/runs/step-rework-limit/a1/public/phone-task.png",
+        "simplicity": "The same notice as on desktop.",
+        "visual": "UI-02. The button is below the text and at least 44 pixels high, no sideways scroll.",
+        "simplicity_verdict": "pass",
+        "visual_verdict": "pass"
+      }
+    }
+  }
+]
 ```
